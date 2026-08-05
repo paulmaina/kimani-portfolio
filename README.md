@@ -1,4 +1,4 @@
-# Paul Kimani — DevOps Engineer Portfolio
+# Paul Kimani - DevOps Engineer Portfolio
 
 A modern, responsive portfolio built with Vite, React, TypeScript, and Tailwind CSS. It showcases skills, experience, and selected projects in DevOps, Cloud, Containers, and Automation. The site supports dark mode, smooth interactions, and includes a backend endpoint (FastAPI) for contact form submissions that saves messages to both Supabase and Google Sheets for redundancy.
 
