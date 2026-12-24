@@ -1,284 +1,137 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { HiMail, HiPhone, HiLocationMarker, HiPaperAirplane } from 'react-icons/hi';
-import { FaGithub, FaLinkedin} from 'react-icons/fa';
-import { FaSquareXTwitter } from "react-icons/fa6";
+import { useEffect, useRef, useState } from 'react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
+import { links } from '../content';
+
+interface HCaptcha {
+  render: (el: HTMLElement, opts: { sitekey: string; callback: (token: string) => void; 'expired-callback': () => void }) => string;
+  reset: (id: string) => void;
+}
+declare global {
+  interface Window { hcaptcha?: HCaptcha }
+}
+
+const siteKey: string | undefined = import.meta.env.VITE_HCAPTCHA_SITEKEY;
+const empty = { name: '', email: '', subject: '', message: '', company: '' }; // company is a hidden trap for bots
 
 const Contact = () => {
-  const siteKey = (import.meta as any).env?.VITE_HCAPTCHA_SITEKEY as string | undefined;
-  const captchaContainerRef = useRef<HTMLDivElement | null>(null);
-  const widgetIdRef = useRef<any>(null);
-  const [captchaToken, setCaptchaToken] = useState<string>('');
-  const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-    company: '' // honeypot
-  });
-  
+  const [form, setForm] = useState(empty);
+  const [token, setToken] = useState('');
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [problem, setProblem] = useState('');
+  const captcha = useRef<HTMLDivElement>(null);
+  const widget = useRef<string | null>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  // Initialize hCaptcha when script is available
+  // hCaptcha loads only when a site key is configured
   useEffect(() => {
-    const tryRender = () => {
-      const w = (window as any);
-      if (!siteKey || !captchaContainerRef.current || !w.hcaptcha) return;
-      if (widgetIdRef.current !== null) return;
-      widgetIdRef.current = w.hcaptcha.render(captchaContainerRef.current, {
-        sitekey: siteKey,
-        callback: (token: string) => setCaptchaToken(token),
+    if (!siteKey) return;
+    if (!document.querySelector('script[data-hcaptcha]')) {
+      const s = document.createElement('script');
+      s.src = 'https://js.hcaptcha.com/1/api.js?render=explicit';
+      s.async = true;
+      s.dataset.hcaptcha = '';
+      document.head.appendChild(s);
+    }
+    const timer = setInterval(() => {
+      if (!window.hcaptcha || !captcha.current || widget.current !== null) return;
+      widget.current = window.hcaptcha.render(captcha.current, {
+        sitekey: siteKey, callback: setToken, 'expired-callback': () => setToken(''),
       });
-    };
-    tryRender();
-    const id = setInterval(tryRender, 500);
-    return () => clearInterval(id);
-  }, [siteKey]);
+      clearInterval(timer);
+    }, 300);
+    return () => clearInterval(timer);
+  }, []);
 
-  const showToast = (type: 'success' | 'error', message: string) => {
-    setToast({ type, message });
-    setTimeout(() => setToast(null), 3500);
-  };
+  const change = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const fail = (text: string) => { setProblem(text); setState('failed'); };
+
+  const send = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+    if (state === 'sending') return;
+    if (siteKey && !token) return fail('Tick the “I am human” box, then send again.');
+    setState('sending');
     try {
-      if (siteKey && !captchaToken) {
-        showToast('error', 'Please complete the CAPTCHA');
-        return;
-      }
-      const resp = await fetch('/api/submit-message', {
+      const res = await fetch('/api/submit-message', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-          company: formData.company,
-          captchaToken,
-        }),
+        body: JSON.stringify({ ...form, captchaToken: token }),
       });
-      const contentType = resp.headers.get('content-type') || '';
-      const isJson = contentType.includes('application/json');
-      const raw = isJson ? await resp.text() : await resp.text();
-      const payload = isJson && raw ? (() => { try { return JSON.parse(raw); } catch { return null; } })() : null;
-      if (!resp.ok) {
-        const fallbackError = payload?.error || raw || 'Failed to submit';
-        throw new Error(fallbackError);
+      const body = await res.json().catch(() => null);
+      if (!res.ok || !body?.ok) {
+        // 4xx errors say what to fix; anything else is on our side
+        fail(res.status >= 400 && res.status < 500 && body?.error ? `${body.error}.` : 'The message was not sent.');
+      } else {
+        setForm(empty);
+        setState('sent');
       }
-      showToast('success', 'Thank you for your message! I will get back to you soon😊');
-      setFormData({ name: '', email: '', subject: '', message: '', company: '' });
-      setCaptchaToken('');
-      try {
-        const w = (window as any);
-        if (widgetIdRef.current !== null && w?.hcaptcha?.reset) {
-          w.hcaptcha.reset(widgetIdRef.current);
-        }
-      } catch {}
-    } catch (err: any) {
-      showToast('error', err?.message || 'Failed to submit');
+    } catch {
+      fail('The message was not sent.');
     }
+    setToken('');
+    if (widget.current !== null) window.hcaptcha?.reset(widget.current);
   };
 
+  const socials = [
+    { label: 'GitHub', href: links.github, icon: FaGithub },
+    { label: 'LinkedIn', href: links.linkedin, icon: FaLinkedin },
+    { label: 'X', href: links.x, icon: FaXTwitter },
+  ];
+
   return (
-    <section id="contact" className="py-20 bg-gradient-to-b from-slate-50 to-white dark:from-slate-800 dark:to-slate-900 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Get In Touch</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-6 rounded-full"></div>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto font-medium">
-            Ready to streamline your infrastructure and ship faster? Let’s bring your next big idea to life - together.
+    <section id="contact" className="on-call bg-call py-16 text-call-ink sm:py-24">
+      <div className="page grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <h2 className="h2">Got something that keeps breaking?</h2>
+          <p className="mt-5 max-w-[42ch] text-lg sm:text-xl">
+            Tell me what you are running and what is going wrong, or what you would like to ship faster.
           </p>
+          <address className="mt-8 space-y-1 text-lg not-italic">
+            <a className="flex min-h-[44px] w-fit items-center break-all font-semibold underline decoration-2 underline-offset-4" href={`mailto:${links.email}`}>{links.email}</a>
+            <a className="flex min-h-[44px] w-fit items-center font-semibold underline decoration-2 underline-offset-4" href={`tel:${links.phone}`}>+254 722 206 607</a>
+            <p className="pt-2">Nairobi, Kenya (East Africa Time, UTC+3)</p>
+          </address>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noreferrer" className="btn border-2 border-call-ink px-4">
+                  <Icon className="h-5 w-5" aria-hidden="true" /> {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">Initialize Contact</h3>
-            
-            <div className="space-y-6 mb-8">
-              <div className="flex items-center space-x-4">
-                <div className="bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/30 dark:to-purple-900/30 p-3 rounded-full shadow-lg">
-                  <HiMail className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">Email</p>
-                  <p className="text-slate-600 dark:text-slate-300">paulkim841@gmail.com</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center space-x-4">
-                <div className="bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/30 dark:to-purple-900/30 p-3 rounded-full shadow-lg">
-                  <HiPhone className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">Phone</p>
-                  <p className="text-slate-600 dark:text-slate-300">+254722206607</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center space-x-4">
-                <div className="bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/30 dark:to-purple-900/30 p-3 rounded-full shadow-lg">
-                  <HiLocationMarker className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-white">Location</p>
-                  <p className="text-slate-600 dark:text-slate-300">Nairobi, Kenya</p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Follow Me😊</h4>
-              <div className="flex space-x-4">
-                <a
-                  href="https://github.com/paulmaina"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group bg-white dark:bg-slate-800 p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:-translate-y-1"
-                >
-                  <FaGithub className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/paul-kimani-b1b996162gt5"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group bg-white dark:bg-slate-800 p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:-translate-y-1"
-                >
-                  <FaLinkedin className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-                </a>
-                <a
-                  href="https://x.com/Paul__kimani"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group bg-white dark:bg-slate-800 p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:-translate-y-1"
-                >
-                  <FaSquareXTwitter className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-                </a>
-              </div>
-            </div>
+        <form onSubmit={send} className="space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block font-semibold">Your name
+              <input className="field-input mt-1.5 font-normal" name="name" autoComplete="name" value={form.name} onChange={change} required />
+            </label>
+            <label className="block font-semibold">Your email
+              <input className="field-input mt-1.5 font-normal" type="email" name="email" autoComplete="email" value={form.email} onChange={change} required />
+            </label>
           </div>
-
-          {/* Contact Form */}
-
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-8 border border-slate-100 dark:border-slate-700">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Send a Message</h3>
-            
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 hover:border-slate-400 dark:hover:border-slate-500"
-                    placeholder="Your name"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 hover:border-slate-400 dark:hover:border-slate-500"
-                    placeholder="your.email@example.com"
-                  />
-                </div>
-              </div>
-              {/* hCaptcha widget */}
-              {siteKey && (
-                <div>
-                  <div ref={captchaContainerRef} className="h-captcha" data-sitekey={siteKey}></div>
-                </div>
-              )}
-              
-              <div>
-                <label htmlFor="subject" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 hover:border-slate-400 dark:hover:border-slate-500"
-                  placeholder="What's this about?"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="message" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 resize-none hover:border-slate-400 dark:hover:border-slate-500"
-                  placeholder="Tell me about your project..."
-                />
-              </div>
-              {/* Honeypot field - keep hidden from users */}
-              <div className="hidden" aria-hidden="true">
-                <label htmlFor="company" className="block text-sm mb-2">Company</label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  autoComplete="off"
-                  tabIndex={-1}
-                  className="w-full px-4 py-3 border rounded-lg"
-                  placeholder="Leave this field empty"
-                />
-              </div>
-              
-              <button
-                type="submit"
-                className="group w-full bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white py-4 px-6 rounded-full font-semibold hover:shadow-2xl hover:shadow-blue-500/25 transform hover:-translate-y-2 transition-all duration-300 flex items-center justify-center space-x-2 overflow-hidden"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-700 via-purple-700 to-blue-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <span className="relative z-10 flex items-center space-x-2">
-                <HiPaperAirplane className="h-5 w-5" />
-                <span>Send Message</span>
-                </span>
-              </button>
-            </form>
+          <label className="block font-semibold">Subject
+            <input className="field-input mt-1.5 font-normal" name="subject" value={form.subject} onChange={change} required />
+          </label>
+          <label className="block font-semibold">Message
+            <textarea className="field-input mt-1.5 font-normal" name="message" rows={6} value={form.message} onChange={change} required />
+          </label>
+          <div className="hidden" aria-hidden="true">
+            <label>Company<input name="company" value={form.company} onChange={change} autoComplete="off" tabIndex={-1} /></label>
           </div>
-          {/* Toast */}
-          {toast && (
-            <div className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-lg shadow-lg text-white ${toast.type === 'success' ? 'bg-green-600' : 'bg-red-600'}`}>
-              {toast.message}
-            </div>
-          )}
-        </div>
+          {siteKey && <div ref={captcha} />}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <button type="submit" disabled={state === 'sending'} className="btn bg-[#08262a] px-7 text-white disabled:opacity-70">
+              {state === 'sending' ? 'Sending' : 'Send message'}
+            </button>
+            <p role="status" className="font-semibold">
+              {state === 'sent' && 'Message sent. I will reply by email.'}
+              {state === 'failed' && <>{problem} You can also write to {links.email}.</>}
+            </p>
+          </div>
+        </form>
       </div>
     </section>
   );

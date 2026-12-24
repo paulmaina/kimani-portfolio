@@ -1,28 +1,28 @@
-import React from 'react';
-import ThemeToggle from './components/ThemeToggle';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/About';
-import Portfolio from './components/Portfolio';
-import Resume from './components/Resume';
+import Work from './components/Work';
+import Problems from './components/Problems';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-function App() {
-  return (
-    <div className="min-h-screen bg-white dark:bg-slate-900 transition-colors duration-300">
-      <ThemeToggle />
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Portfolio />
-        <Resume />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
-  );
-}
+const App = () => (
+  <>
+    <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-cable focus:p-3 focus:font-semibold focus:text-[#08262a]">
+      Skip to my work
+    </a>
+    <Header />
+    <main>
+      <Hero />
+      <Work />
+      <Problems />
+      <Experience />
+      <Skills />
+      <Contact />
+    </main>
+    <Footer />
+  </>
+);
 
 export default App;

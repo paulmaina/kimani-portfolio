@@ -12,8 +12,8 @@ A modern, responsive portfolio built with Vite, React, TypeScript, and Tailwind 
 ## Features
 
 - Responsive, accessible UI with light/dark theme toggle
-- Modern gradients, subtle animations, and smooth scrolling
-- Portfolio, About, Resume, and Contact sections
+- A working model of a Kubernetes deployment on the home screen: kill a pod, send traffic or ship a release (`src/cluster.ts`)
+- Work, Problems solved, Experience, Skills and Contact sections, with all of the text in one file (`src/content.ts`)
 - Social links (GitHub, LinkedIn) and mailto shortcut
 - Contact form backend with rate limiting and hCaptcha verification
 - Dual backend support: Messages saved to both Supabase and Google Sheets (optional)
@@ -25,9 +25,10 @@ kimani-portfolio/
 ├─ api/
 │  └─ submit-message.py        # FastAPI app to accept contact messages (Supabase + Google Sheets)
 ├─ src/
-│  ├─ components/              # UI sections (Hero, About, Portfolio, Resume, Contact, Header, Footer)
+│  ├─ content.ts               # All of the site's text, links and lists: edit here
+│  ├─ cluster.ts               # The cluster model behind the home screen
+│  ├─ components/              # Sections (Hero, ClusterBoard, Work, Problems, Experience, Skills, Contact, Header, Footer)
 │  ├─ contexts/                # Theme context
-│  ├─ hooks/                   # Custom hooks (theme)
 │  ├─ assets/                  # Images
 │  ├─ index.css                # Tailwind entry
 │  ├─ main.tsx, App.tsx        # App bootstrap
@@ -178,7 +179,8 @@ Open `http://localhost:5173`.
 ## Styling and Theming
 
 - Tailwind CSS with `darkMode: 'class'` (see `tailwind.config.js`)
-- Theme state via `src/contexts/ThemeContext.tsx` and `src/hooks/useTheme.ts`
+- Colours are CSS variables in `src/index.css`, one set for light and one for dark
+- Theme state via `src/contexts/ThemeContext.tsx`
 - UI components in `src/components/*` with accessible semantics and transitions
 
 ## Docker (optional)
@@ -215,7 +217,7 @@ For the backend, deploy the FastAPI app to your preferred environment (e.g., Fly
 
 - Code style: TypeScript with strict, clear naming; lint with ESLint
 - UI uses Tailwind utility classes; prefer readability and consistent spacing
-- Gradients and transitions are implemented in `Hero.tsx` and other components
+- The resume button is hidden until a PDF is in `public/` and `resumeUrl` in `src/content.ts` points to it
 
 ## Troubleshooting
 

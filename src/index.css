@@ -1,138 +1,135 @@
+@import '@fontsource-variable/red-hat-display/wght.css';
+@import '@fontsource-variable/red-hat-text/wght.css';
+@import '@fontsource-variable/red-hat-mono/wght.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Dark mode base styles */
+/* Colours borrowed from fibre-optic patch leads: aqua for multimode, yellow for single-mode. */
+:root {
+  color-scheme: light;
+  --ground: #ffffff;
+  --ink: #08262a;
+  --soft: #47616a;
+  --rule: #c9d8d9;
+  --field: #006a73;
+  --aqua: #8fe0dc;
+  --link: #006a73;
+  --cable: #ffcf33;
+  --call: #ffcf33;
+  --call-ink: #08262a;
+  --board: #08262a;
+}
+.dark {
+  color-scheme: dark;
+  --ground: #061b1e;
+  --ink: #e8f3f2;
+  --soft: #a3bcbd;
+  --rule: #21444a;
+  --field: #00464d;
+  --link: #8fe0dc;
+  --call: #00464d;
+  --call-ink: #ffffff;
+  --board: #0a2b30;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
-  
   body {
-    @apply transition-colors duration-300;
+    @apply bg-ground font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
-}
-
-/* Custom animations and utilities */
-@keyframes gradient {
-  0%, 100% {
-    background-size: 200% 200%;
-    background-position: left center;
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
   }
-  50% {
-    background-size: 200% 200%;
-    background-position: right center;
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--cable);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
+  .on-ground :focus-visible { outline-color: var(--link); }
+  .on-call :focus-visible { outline-color: var(--call-ink); }
+  ::selection { background: var(--cable); color: #08262a; }
 }
 
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient 3s ease infinite;
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .h2 { @apply text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-5xl; }
+  .textlink { @apply font-semibold text-link underline decoration-2 underline-offset-4 hover:decoration-4; }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md px-5 font-semibold;
+    transition: transform .12s ease;
+  }
+  .btn:active { transform: translateY(2px); }
+  .field-input {
+    @apply min-h-[48px] w-full rounded-md border-2 bg-ground px-4 py-3 text-base text-ink;
+    border-color: color-mix(in srgb, var(--call-ink) 45%, transparent);
+  }
+  .field-input:hover { border-color: var(--call-ink); }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+/* ---- The lead that runs behind the hero and into the board ---- */
+.lead { fill: none; stroke: var(--cable); stroke-width: 10; stroke-linecap: round; }
 
-::-webkit-scrollbar-track {
-  @apply bg-slate-100 dark:bg-slate-800;
+/* ---- Cluster board ---- */
+.board {
+  --row: 44px;
+  --gap: 8px;
+  background: var(--board);
+  color: #e8f3f2;
 }
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gradient-to-b from-blue-500 to-purple-500;
+.pods { display: grid; grid-auto-rows: var(--row); gap: var(--gap); }
+.pod {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
   border-radius: 4px;
+  background: #12393f;
+  animation: seat .25s ease-out;
+}
+@media (min-width: 640px) {
+  .pod { grid-template-columns: 12px minmax(0, 1fr) auto 64px; gap: 12px; padding: 0 14px; }
+}
+.pod[data-s='Empty'] { background: none; border: 1.5px dashed #2f585e; color: #86a7aa; animation: none; }
+.pod[data-s='Stopping'] { opacity: .75; }
+.pod i { width: 12px; height: 12px; border-radius: 50%; background: var(--aqua); }
+.pod[data-s='Starting'] i { background: none; border: 3px solid var(--cable); }
+.pod[data-s='Stopping'] i { background: #ff7a66; border-radius: 2px; }
+.pod[data-s='Empty'] i { background: none; border: 1.5px solid #2f585e; }
+.cpu { height: 8px; border-radius: 2px; background: #0a2b30; overflow: hidden; }
+.cpu b { display: block; height: 100%; background: var(--aqua); transition: width .5s ease; }
+.cpu b[data-hot='true'] { background: #ff7a66; }
+.cables { display: block; width: 100%; height: calc(var(--row) * 5 + var(--gap) * 4); overflow: visible; }
+.cables path { fill: none; vector-effect: non-scaling-stroke; stroke: #1c474d; stroke-width: 3; }
+.cables .live { stroke: var(--cable); stroke-width: 3.5; stroke-dasharray: 14 10; animation: flow 1.4s linear infinite; }
+.cables .live[data-busy='true'] { animation-duration: .45s; }
+@keyframes flow { to { stroke-dashoffset: -48; } }
+@keyframes seat { from { transform: translateX(14px); opacity: 0; } }
+
+/* ---- Delivery path under each featured project ---- */
+.path { display: grid; gap: 0; }
+.path li { position: relative; padding: 0 0 1.4rem 2rem; }
+.path li::before { content: ''; position: absolute; left: 0; top: .3rem; width: 16px; height: 16px; border-radius: 50%; background: var(--ground); border: 4px solid var(--link); z-index: 1; }
+.path li::after { content: ''; position: absolute; left: 6px; top: 1rem; bottom: -.4rem; width: 4px; background: var(--link); }
+.path li:last-child::after { display: none; }
+.path li:last-child::before { background: var(--link); }
+@media (min-width: 760px) {
+  .path { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .path li { padding: 2rem 1.25rem 0 0; }
+  .path li::before { top: 0; }
+  .path li::after { left: 12px; right: -4px; top: 6px; bottom: auto; width: auto; height: 4px; }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-gradient-to-b from-blue-600 to-purple-600;
-}
-
-/* Enhanced focus states for accessibility */
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  @apply outline-2 outline-blue-500 dark:outline-blue-400;
-  outline-offset: 2px;
-}
-
-/* Improved text selection */
-::selection {
-  @apply bg-blue-500 text-white dark:bg-blue-400 dark:text-slate-900;
-}
-
-/* Enhanced line clamping */
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Enhanced shadow system for profile picture */
-.shadow-3xl {
-  box-shadow: 
-    0 25px 50px -12px rgba(0, 0, 0, 0.25),
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 10px 25px -5px rgba(59, 130, 246, 0.1),
-    0 4px 6px -2px rgba(139, 92, 246, 0.1);
-}
-
-/* Dark mode shadow adjustments */
-.dark .shadow-3xl {
-  box-shadow: 
-    0 25px 50px -12px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 10px 25px -5px rgba(59, 130, 246, 0.2),
-    0 4px 6px -2px rgba(139, 92, 246, 0.2);
-}
-
-/* Profile picture hover glow effect */
-.hover\:shadow-3xl:hover {
-  box-shadow: 
-    0 35px 60px -12px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 15px 35px -5px rgba(16, 185, 129, 0.2),
-    0 8px 16px -4px rgba(139, 92, 246, 0.15),
-    0 0 40px rgba(16, 185, 129, 0.1);
-}
-
-/* Dark mode hover shadow */
-.dark .hover\:shadow-3xl:hover {
-  box-shadow: 
-    0 35px 60px -12px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.15),
-    0 15px 35px -5px rgba(16, 185, 129, 0.3),
-    0 8px 16px -4px rgba(139, 92, 246, 0.25),
-    0 0 50px rgba(16, 185, 129, 0.2);
-}
-
-/* Professional smooth edge effects for profile picture */
-.profile-smooth-edges {
-  /* Anti-aliasing for crisp edges */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  
-  /* Subtle edge softening using multiple techniques */
-  filter: contrast(1.05) saturate(1.1) blur(0.3px);
-  
-  /* Enhanced rendering for smooth edges */
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
-  
-  /* Smooth transitions */
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.profile-smooth-edges:hover {
-  /* Slightly sharpen on hover for focus */
-  filter: contrast(1.08) saturate(1.15) blur(0.2px);
-  
-  /* Enhanced glow effect */
-  box-shadow: 
-    0 35px 60px -12px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 15px 35px -5px rgba(59, 130, 246, 0.2),
-    0 8px 16px -4px rgba(139, 92, 246, 0.15),
-    0 0 50px rgba(59, 130, 246, 0.15);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
