@@ -27,7 +27,7 @@ const Portfolio = () => {
                     <span key={i} className={`grid h-12 w-12 place-items-center rounded-2xl border border-line bg-bg text-hue`}><Icon className="h-[22px] w-[22px]" /></span>,
                   ])}
                 </div>
-                <h3 className="text-lg font-semibold leading-snug">{p.title}</h3>
+                <h3 className="h-item">{p.title}</h3>
                 {p.inProgress && <p className="mt-2 flex items-center gap-2 text-sm font-medium text-hue"><span className="h-1.5 w-1.5 rounded-full bg-hue" />In progress</p>}
                 <p className="mb-5 mt-2 text-[0.9375rem] text-muted">{p.description}</p>
                 <ul className="mt-auto flex flex-wrap gap-1.5">{p.tags.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
@@ -42,8 +42,8 @@ const Portfolio = () => {
           })}
         </div>
 
-        <div className="mx-auto mt-24 max-w-3xl xl:max-w-5xl">
-          <h3 className="text-center text-2xl font-semibold sm:text-3xl">Problems I’ve solved</h3>
+        <div className="mt-24">
+          <h3 className="h-part text-center">Problems I’ve solved</h3>
           <p className="mt-3 text-center text-muted">Real cases from my work, with customer details left out.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by where">
             {places.map((p) => (
@@ -57,7 +57,7 @@ const Portfolio = () => {
               <li key={c.seen} className={`border-b border-line ${placeHue(c.at)}`}>
                 <button type="button" aria-expanded={open === i} aria-controls={`case-${i}`} onClick={() => setOpen(open === i ? null : i)} className="flex min-h-[60px] w-full items-center gap-4 py-3 text-left font-medium hover:text-blue">
                   <span className="flex-1">{c.seen}<span className="block text-sm font-normal text-hue">{c.at}</span></span>
-                  <span className="hidden text-[0.9375rem] font-normal text-muted sm:inline">{c.area}</span>
+                  <span className="hidden text-[0.9375rem] font-normal text-muted sm:inline lg:w-56">{c.area}</span>
                   <HiChevronDown className={`h-5 w-5 shrink-0 text-muted transition-transform ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
                 <div id={`case-${i}`} className="fold" data-open={open === i}>

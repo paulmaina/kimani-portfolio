@@ -53,6 +53,9 @@
   .section { @apply py-20 sm:py-28; }
   .grad { background-image: linear-gradient(100deg, rgb(var(--blue)), rgb(var(--violet))); }
   .grad-text { @apply grad bg-clip-text text-transparent; padding-bottom: .12em; }
+  /* One size per heading level: section titles are in Heading.tsx, parts of a section use h-part, cards and entries use h-item */
+  .h-part { @apply text-2xl font-semibold leading-tight sm:text-3xl; }
+  .h-item { @apply text-lg font-semibold leading-snug; }
   .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 font-medium; transition: transform .15s ease, border-color .2s, background-color .2s, box-shadow .25s; }
   .btn:active { transform: scale(.97); }
   .btn-main { @apply text-white; background-image: linear-gradient(100deg, #2563eb, #7c3aed); }

@@ -91,7 +91,7 @@ const Contact = () => {
         <Heading title="Get In Touch" text="Ready to streamline your infrastructure and ship faster? Let’s bring your next big idea to life - together." />
         <div className="grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
-            <h3 className="text-2xl font-semibold">Initialize Contact</h3>
+            <h3 className="h-part">Initialize Contact</h3>
             <ul className="mt-6 space-y-5">
               <li className="flex items-center gap-4">
                 <HiMail className="h-6 w-6 shrink-0 text-blue" aria-hidden="true" />
@@ -112,12 +112,12 @@ const Contact = () => {
                 <div><p className="font-medium">Location</p><p className="text-muted">Nairobi, Kenya</p></div>
               </li>
             </ul>
-            <h4 className="mb-4 mt-10 font-semibold">Follow Me 😊</h4>
+            <h4 className="h-item mb-4 mt-10">Follow Me 😊</h4>
             <Socials />
           </div>
 
           <form onSubmit={send} className="space-y-5 rounded-[18px] border border-line bg-panel p-6 sm:p-8">
-            <h3 className="text-2xl font-semibold">Send a Message</h3>
+            <h3 className="h-part">Send a Message</h3>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block font-medium">Name
                 <input className="input" name="name" autoComplete="name" value={form.name} onChange={change} required />
