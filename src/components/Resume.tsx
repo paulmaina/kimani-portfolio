@@ -39,7 +39,7 @@ const Resume = () => {
           <a href={resumeUrl} download="Paul_Kimani_Resume.pdf" className="btn btn-main"><HiDownload className="h-5 w-5" aria-hidden="true" /> Download Resume</a>
         </div>
 
-        <div className="grid gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="grid gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_21rem] xl:gap-x-20 2xl:grid-cols-[minmax(0,1fr)_25rem]">
           <div>
             <h3 className="flex items-center gap-3 text-2xl font-semibold"><HiBriefcase className="h-6 w-6 text-blue" aria-hidden="true" /> Professional Experience</h3>
             <ol className="mt-8 border-l border-line">
@@ -48,10 +48,10 @@ const Resume = () => {
                   <span className={`absolute -left-[6px] top-[9px] h-[11px] w-[11px] rounded-full ${i ? 'border-2 border-blue bg-bg' : 'grad'}`} />
                   <h4 className="text-xl font-semibold leading-snug">{job.title}</h4>
                   <p className="mt-1 flex flex-wrap gap-x-4"><span className={`font-medium text-hue hue${[3, 2, 5][i]}`}>{job.company}</span><span className="text-muted">{job.period}</span></p>
-                  <p className="mt-2 text-muted">{job.description}</p>
+                  <p className="mt-2 max-w-3xl text-muted">{job.description}</p>
                   <div id={`job-${i}`} className="fold" data-open={open === i}>
                     <div>
-                      <ul className="space-y-2 pt-3">
+                      <ul className="grid gap-x-10 gap-y-2 pt-3 2xl:grid-cols-2">
                         {job.points.map((t) => <li key={t} className="relative pl-5 text-muted before:absolute before:left-0 before:top-[.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-violet">{t}</li>)}
                       </ul>
                     </div>

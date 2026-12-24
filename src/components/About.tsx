@@ -129,7 +129,7 @@ const About = () => (
       <div className="mt-28 sm:mt-32"><h3 className="mb-10 text-center text-2xl font-semibold sm:text-3xl lg:mb-6">The path so far</h3><Path /></div>
 
       <h3 className="mb-10 mt-24 text-center text-2xl font-semibold sm:text-3xl">Skills & Technologies</h3>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onPointerMove={spotlight}>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" onPointerMove={spotlight}>
         {skills.map(({ category, icon: Icon, technologies }, i) => (
           <article key={category} className={`card p-6 hue${[1, 3, 2, 5, 4][i % 5]}`}>
             <h4 className="flex items-center gap-3 text-lg font-semibold">

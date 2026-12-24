@@ -41,12 +41,12 @@ const Hero = () => {
   return (
     <section id="hero" className="relative overflow-hidden" onPointerMove={drift}>
       <Network />
-      <div className="page relative grid items-center gap-x-10 gap-y-12 pb-14 pt-28 lg:min-h-[min(48rem,88vh)] lg:grid-cols-[minmax(0,1fr)_25rem] lg:pt-24">
+      <div className="page relative grid items-center gap-x-10 gap-y-12 pb-14 pt-28 lg:min-h-[min(48rem,88vh)] lg:grid-cols-[minmax(0,1fr)_25rem] lg:pt-24 2xl:grid-cols-[minmax(0,1fr)_clamp(21rem,calc((100vh-13.5rem)*.637),29rem)]">
         <div className="text-center lg:text-left">
           <p className="inline-flex items-center gap-2 text-[0.9375rem] text-muted">
             <HiLocationMarker className="h-4 w-4 text-violet" aria-hidden="true" /> Nairobi, Kenya, <time className="tabular-nums text-text">{now}</time>
           </p>
-          <h1 className="mt-4 text-[clamp(2.6rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
+          <h1 className="mt-4 text-[clamp(2.6rem,7vw,4.5rem)] font-semibold xl:text-[5.25rem] leading-[1.05] tracking-[-0.04em]">
             Hi, I’m <span className="name whitespace-nowrap">Paul Kimani</span>
           </h1>
           <p className="mt-3 min-h-[1.6em] font-mono text-lg sm:text-2xl">

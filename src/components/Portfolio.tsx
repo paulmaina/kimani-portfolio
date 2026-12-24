@@ -42,7 +42,7 @@ const Portfolio = () => {
           })}
         </div>
 
-        <div className="mx-auto mt-24 max-w-3xl">
+        <div className="mx-auto mt-24 max-w-3xl xl:max-w-5xl">
           <h3 className="text-center text-2xl font-semibold sm:text-3xl">Problems I’ve solved</h3>
           <p className="mt-3 text-center text-muted">Real cases from my work, with customer details left out.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by where">
@@ -61,7 +61,7 @@ const Portfolio = () => {
                   <HiChevronDown className={`h-5 w-5 shrink-0 text-muted transition-transform ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
                 <div id={`case-${i}`} className="fold" data-open={open === i}>
-                  <div><p className="pb-5 text-muted sm:pr-28">{c.code && <code className="mr-2 rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-sm text-text">{c.code}</code>}{c.cause}</p></div>
+                  <div><p className="max-w-3xl pb-5 text-muted sm:pr-28 xl:pr-0">{c.code && <code className="mr-2 rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-sm text-text">{c.code}</code>}{c.cause}</p></div>
                 </div>
               </li>
             ))}
