@@ -33,8 +33,8 @@ const Header = () => {
     >
       <div ref={bar} className="grad absolute inset-x-0 bottom-[-1px] h-px origin-left" style={{ transform: 'scaleX(0)' }} />
       <nav className="page flex h-[68px] items-center justify-between" aria-label="Main">
-        <a href="#hero" className="flex min-h-[44px] items-center gap-2 text-lg font-semibold tracking-tight">
-          <HiCode className="h-6 w-6 text-blue" aria-hidden="true" /> Paul Kimani
+        <a href="#hero" aria-label="Portfolio, back to the top" className="flex min-h-[44px] items-center gap-2 text-lg font-semibold tracking-tight">
+          <HiCode className="h-6 w-6 text-blue" aria-hidden="true" /> Portfolio
         </a>
         <div className="flex items-center gap-2">
           <ul className="mr-2 hidden items-center lg:flex">
