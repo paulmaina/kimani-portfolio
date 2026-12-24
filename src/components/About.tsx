@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import desk from '../assets/paul-desk.webp';
 import deskLight from '../assets/paul-desk-light.webp';
-import { about, path, skills } from '../content';
+import { about, isAi, path, skills } from '../content';
 import { spotlight } from '../spotlight';
 import Heading from './Heading';
 
@@ -13,6 +13,7 @@ const session = [
   ['kubectl get pods', 'web  2/2  Running'],
   ['terraform plan', 'No changes. All up to date.'],
   ['argocd app sync web', 'Synced, Healthy'],
+  ['claude "review the plan"', '1 risk found. Fix it first.'],
 ];
 
 // A small terminal that types one command after another
@@ -120,11 +121,21 @@ const About = () => (
       <div className="grid items-center gap-x-16 gap-y-20 lg:grid-cols-[1fr_1.12fr]">
         <div>
           <h3 className="h-part mb-7">My Story</h3>
-          {about.story.map(({ title, icon: Icon, text }, i) => (
+          {about.story.map(({ title, icon: Icon, text, points }, i) => (
             <article key={title} className={`chapter hue${[1, 2, 3][i]}`}>
               <span><Icon className="h-[22px] w-[22px]" aria-hidden="true" /></span>
               <h4 className="h-item pt-2.5">{title}</h4>
               <p className="mt-2 text-[0.9688rem] text-muted">{text}</p>
+              {points && (
+                <dl className="mt-4 space-y-3 text-[0.9688rem]">
+                  {points.map(([area, how], n) => (
+                    <div key={area} className={`border-l-2 border-hue pl-4 hue${[1, 3, 4][n]}`}>
+                      <dt className="font-medium text-hue">{area}</dt>
+                      <dd className="text-muted">{how}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </article>
           ))}
         </div>
@@ -136,11 +147,11 @@ const About = () => (
       <h3 className="h-part mb-10 mt-24 text-center">Skills & Technologies</h3>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" onPointerMove={spotlight}>
         {skills.map(({ category, icon: Icon, technologies }, i) => (
-          <article key={category} className={`card p-6 hue${[1, 3, 2, 5, 4][i % 5]}`}>
+          <article key={category} className={`card p-6 hue${[4, 1, 3, 2, 5][i % 5]} ${i ? '' : 'sm:col-span-full'}`}>
             <h4 className="h-item flex items-center gap-3">
               <Icon className="h-6 w-6 shrink-0 text-hue" aria-hidden="true" /> {category}
             </h4>
-            <ul className="mt-4 flex flex-wrap gap-1.5">{technologies.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
+            <ul className="mt-4 flex flex-wrap gap-1.5">{technologies.map((t) => <li key={t} className={`tag ${!i || isAi(t) ? 'tag-ai' : ''}`}>{t}</li>)}</ul>
           </article>
         ))}
       </div>

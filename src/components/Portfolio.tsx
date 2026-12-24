@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FaGithub } from 'react-icons/fa';
 import { HiChevronDown, HiExternalLink } from 'react-icons/hi';
-import { cases, projects } from '../content';
+import { cases, isAi, projects } from '../content';
 import { spotlight } from '../spotlight';
 import Heading from './Heading';
 
@@ -30,7 +30,7 @@ const Portfolio = () => {
                 <h3 className="h-item">{p.title}</h3>
                 {p.inProgress && <p className="mt-2 flex items-center gap-2 text-sm font-medium text-hue"><span className="h-1.5 w-1.5 rounded-full bg-hue" />In progress</p>}
                 <p className="mb-5 mt-2 text-[0.9375rem] text-muted">{p.description}</p>
-                <ul className="mt-auto flex flex-wrap gap-1.5">{p.tags.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
+                <ul className="mt-auto flex flex-wrap gap-1.5">{p.tags.map((t) => <li key={t} className={`tag ${isAi(t) ? 'tag-ai' : ''}`}>{t}</li>)}</ul>
                 {(p.githubUrl || p.liveUrl) && (
                   <div className="-mb-2 mt-4 flex gap-5 text-[0.9375rem] font-medium">
                     {p.githubUrl && <a className="inline-flex min-h-[44px] items-center gap-2 hover:text-blue" href={p.githubUrl} target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" /> Code<span className="sr-only"> for {p.title}</span></a>}

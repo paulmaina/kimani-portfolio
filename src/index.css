@@ -67,6 +67,7 @@
   .input { @apply mt-1.5 min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 py-3 text-base font-normal text-text; transition: border-color .2s, box-shadow .2s; }
   .input:focus { outline: none; border-color: rgb(var(--blue)); box-shadow: 0 0 0 4px rgb(var(--blue) / .16); }
   .tag { @apply rounded-full border border-line px-2.5 py-0.5 text-[0.8125rem] text-muted; }
+  .tag-ai { border-color: rgb(var(--pink) / .45); color: rgb(var(--pink)); }
 }
 
 /* Blue and violet lead; cyan, pink and mint blend in. Each card, pod and employer takes one. */
