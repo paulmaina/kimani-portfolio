@@ -23,14 +23,20 @@ const useTyped = (words: string[]) => {
   return words[n].slice(0, len);
 };
 
-const time = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' }).format(new Date());
+const time = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
 
 const places = ['left-[-2%] top-[22%]', 'right-[-1%] top-[14%]', 'left-[-6%] top-[62%]', 'right-[-5%] top-[56%]'];
 
 const Hero = () => {
   const role = useTyped(hero.roles);
   const [now, setNow] = useState(time);
-  useEffect(() => { const t = setInterval(() => setNow(time()), 10000); return () => clearInterval(t); }, []);
+  // Waits for the next full second each time, so the clock never skips one
+  useEffect(() => {
+    let t = 0;
+    const tick = () => { setNow(time()); t = window.setTimeout(tick, 1000 - (Date.now() % 1000)); };
+    tick();
+    return () => clearTimeout(t);
+  }, []);
 
   const drift = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== 'mouse') return;
