@@ -179,7 +179,7 @@ Open `http://localhost:5173`.
 ## Styling and Theming
 
 - Tailwind CSS with `darkMode: 'class'` (see `tailwind.config.js`)
-- Colours are CSS variables in `src/index.css`, one set for light and one for dark
+- Colours are CSS variables in `src/index.css`, one set for light and one for dark. `--accent` colours the buttons, and `--h1` to `--h5` blend across projects, skills, pods and employers
 - Theme state via `src/contexts/ThemeContext.tsx`
 - UI components in `src/components/*` with accessible semantics and transitions
 

@@ -7,12 +7,12 @@ export default {
   theme: {
     extend: {
       // Set once for light and once for dark in src/index.css
-      colors: { bg: v('bg'), panel: v('panel'), line: v('line'), text: v('text'), muted: v('muted'), blue: v('blue'), violet: v('violet') },
+      colors: { bg: v('bg'), panel: v('panel'), line: v('line'), text: v('text'), muted: v('muted'), accent: v('accent'), accent2: v('accent2'), hue: v('hue') },
       fontFamily: {
         sans: ['"Geist Variable"', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],
       },
-      maxWidth: { page: '70rem' },
+      maxWidth: { page: '76rem' },
     },
   },
   plugins: [],

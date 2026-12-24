@@ -10,7 +10,7 @@ const all = [
 ];
 
 const Socials = () => (
-  <ul className="flex gap-2.5">
+  <ul className="flex gap-1">
     {all.map(({ label, href, icon: Icon }) => (
       <li key={label}>
         <a className="icon-btn" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={label} title={label}>

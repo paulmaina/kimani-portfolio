@@ -1,8 +1,7 @@
-import { useEffect, useState, type PointerEvent } from 'react';
-import { HiLocationMarker } from 'react-icons/hi';
+import { useEffect, useState } from 'react';
 import photo from '../assets/paul.webp';
-import { hero, heroChips, tools } from '../content';
-import Network from './Network';
+import { hero, tools } from '../content';
+import Circuit from './Circuit';
 import Socials from './Socials';
 
 const useTyped = (words: string[]) => {
@@ -25,61 +24,43 @@ const useTyped = (words: string[]) => {
 
 const time = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' }).format(new Date());
 
-const places = ['left-[-2%] top-[22%]', 'right-[-1%] top-[14%]', 'left-[-6%] top-[62%]', 'right-[-5%] top-[56%]'];
-
 const Hero = () => {
   const role = useTyped(hero.roles);
   const [now, setNow] = useState(time);
   useEffect(() => { const t = setInterval(() => setNow(time()), 10000); return () => clearInterval(t); }, []);
 
-  const drift = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    e.currentTarget.style.setProperty('--px', String(e.clientX / innerWidth - 0.5));
-    e.currentTarget.style.setProperty('--py', String(e.clientY / innerHeight - 0.5));
-  };
-
   return (
-    <section id="hero" className="relative overflow-hidden" onPointerMove={drift}>
-      <Network />
-      <div className="page relative grid items-center gap-x-10 gap-y-12 pb-14 pt-28 lg:min-h-[min(48rem,88vh)] lg:grid-cols-[minmax(0,1fr)_25rem] lg:pt-24">
-        <div className="text-center lg:text-left">
-          <p className="inline-flex items-center gap-2 text-[0.9375rem] text-muted">
-            <HiLocationMarker className="h-4 w-4 text-violet" aria-hidden="true" /> Nairobi, Kenya, <time className="tabular-nums text-text">{now}</time>
-          </p>
-          <h1 className="mt-4 text-[clamp(2.6rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
-            Hi, I’m <span className="grad-text whitespace-nowrap">Paul Kimani</span>
-          </h1>
-          <p className="mt-3 min-h-[1.6em] font-mono text-lg sm:text-2xl">
+    <section id="hero" className="relative overflow-hidden">
+      <Circuit />
+      <div className="page hero-grid relative pt-24 lg:pt-[68px]">
+        <h1 className="hero-name"><span className="sweep">Paul</span> <span className="sweep">Kimani</span></h1>
+        <div className="hero-photo"><div className="aurora" aria-hidden="true"><i /><i /><i /></div><img src={photo} width={573} height={900} alt="Paul Kimani" /></div>
+        <div data-clear className="hero-left pb-8 pt-8 lg:pt-9">
+          <p className="min-h-[1.7em] font-mono text-[1.0625rem]">
             <span className="sr-only">{hero.roles.join(', ')}</span>
             <span aria-hidden="true">{role}<span className="caret" /></span>
           </p>
-          <p className="mx-auto mt-6 max-w-xl text-lg font-medium lg:mx-0 lg:text-xl">{hero.tagline}</p>
-          <p className="mx-auto mt-4 max-w-xl text-muted lg:mx-0">{hero.text}</p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <p className="mt-2 text-muted">Nairobi, Kenya, <time className="tabular-nums">{now}</time></p>
+          <div className="-ml-3 mt-4"><Socials /></div>
+        </div>
+        <div data-clear className="hero-right pb-14 lg:pt-9">
+          <p className="text-2xl font-medium leading-snug tracking-[-0.02em]">{hero.tagline}</p>
+          <p className="mt-4 text-muted">{hero.text}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
             <a href="#contact" className="btn btn-main">Get In Touch</a>
             <a href="#portfolio" className="btn btn-line">View My Work</a>
           </div>
-          <div className="mt-8 flex justify-center lg:justify-start"><Socials /></div>
-        </div>
-        <div className="relative mx-auto w-[72%] max-w-[23rem] lg:w-full lg:max-w-none">
-          <div className="halo" />
-          <img src={photo} width={573} height={900} alt="Paul Kimani" className="photo relative h-auto w-full" />
-          {heroChips.map(({ icon: Icon, name, color }, i) => (
-            <span key={name} title={name} className={`chip ${places[i]}`} style={{ color, '--d': (i % 2 ? -1 : 1) * (22 + i * 9) } as React.CSSProperties}>
-              <Icon aria-label={name} role="img" />
-            </span>
-          ))}
         </div>
       </div>
-      <div className="strip relative border-y border-line py-5" aria-label="Tools I work with">
+      <div className="relative border-t border-line bg-bg py-5" aria-label="Tools I work with"><div className="strip">
         <ul>
           {[...tools, ...tools].map(({ name, icon: Icon }, i) => (
             <li key={i} aria-hidden={i >= tools.length} className="flex items-center gap-2.5 whitespace-nowrap px-6 text-[0.9375rem] text-muted transition-colors hover:text-text">
-              <Icon className="h-5 w-5" aria-hidden="true" /> {name}
+              <Icon className={`h-5 w-5 text-hue hue${(i % tools.length) % 5 + 1}`} aria-hidden="true" /> {name}
             </li>
           ))}
         </ul>
-      </div>
+      </div></div>
     </section>
   );
 };

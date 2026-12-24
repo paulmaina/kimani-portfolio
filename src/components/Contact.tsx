@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { HiLocationMarker, HiMail, HiPaperAirplane, HiPhone } from 'react-icons/hi';
 import { links } from '../content';
-import Heading from './Heading';
 import Socials from './Socials';
 
 interface HCaptcha {
@@ -86,57 +85,60 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section border-t border-line">
+    <section id="contact" className="section">
       <div className="page">
-        <Heading title="Get In Touch" text="Ready to streamline your infrastructure and ship faster? Let’s bring your next big idea to life - together." />
-        <div className="grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="split mb-16 items-end">
+          <h2 className="h2">Get In Touch</h2>
+          <p className="max-w-[52ch] text-lg text-muted">Ready to streamline your infrastructure and ship faster? Let’s bring your next big idea to life - together.</p>
+        </div>
+        <div className="split !gap-y-14">
           <div>
-            <h3 className="text-2xl font-semibold">Initialize Contact</h3>
+            <h3 className="text-2xl font-medium">Initialize Contact</h3>
             <ul className="mt-6 space-y-5">
               <li className="flex items-center gap-4">
-                <HiMail className="h-6 w-6 shrink-0 text-blue" aria-hidden="true" />
+                <HiMail className="h-6 w-6 shrink-0 text-hue hue2" aria-hidden="true" />
                 <div className="min-w-0">
                   <p className="font-medium">Email</p>
                   <p className="flex flex-wrap items-center gap-x-3">
                     <a className="text-muted [overflow-wrap:anywhere] hover:text-text" href={`mailto:${links.email}`}>{links.email}</a>
-                    <button type="button" onClick={copy} className="min-h-[36px] text-sm font-medium text-blue hover:underline" aria-live="polite">{copied ? 'Copied' : 'Copy'}</button>
+                    <button type="button" onClick={copy} className="min-h-[36px] text-sm font-medium text-accent hover:underline" aria-live="polite">{copied ? 'Copied' : 'Copy'}</button>
                   </p>
                 </div>
               </li>
               <li className="flex items-center gap-4">
-                <HiPhone className="h-6 w-6 shrink-0 text-blue" aria-hidden="true" />
+                <HiPhone className="h-6 w-6 shrink-0 text-hue hue3" aria-hidden="true" />
                 <div><p className="font-medium">Phone</p><a className="text-muted hover:text-text" href={`tel:${links.phone}`}>{links.phone}</a></div>
               </li>
               <li className="flex items-center gap-4">
-                <HiLocationMarker className="h-6 w-6 shrink-0 text-blue" aria-hidden="true" />
+                <HiLocationMarker className="h-6 w-6 shrink-0 text-hue hue4" aria-hidden="true" />
                 <div><p className="font-medium">Location</p><p className="text-muted">Nairobi, Kenya</p></div>
               </li>
             </ul>
-            <h4 className="mb-4 mt-10 font-semibold">Follow Me 😊</h4>
-            <Socials />
+            <h4 className="mb-2 mt-10 font-medium">Follow Me 😊</h4>
+            <div className="-ml-3"><Socials /></div>
           </div>
 
-          <form onSubmit={send} className="space-y-5 rounded-[18px] border border-line bg-panel p-6 sm:p-8">
-            <h3 className="text-2xl font-semibold">Send a Message</h3>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="block font-medium">Name
+          <form onSubmit={send} className="space-y-7">
+            <h3 className="text-2xl font-medium">Send a Message</h3>
+            <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+              <label className="block text-muted">Name
                 <input className="input" name="name" autoComplete="name" value={form.name} onChange={change} required />
               </label>
-              <label className="block font-medium">Email
+              <label className="block text-muted">Email
                 <input className="input" type="email" name="email" autoComplete="email" value={form.email} onChange={change} required />
               </label>
             </div>
-            <label className="block font-medium">Subject
+            <label className="block text-muted">Subject
               <input className="input" name="subject" value={form.subject} onChange={change} required />
             </label>
-            <label className="block font-medium">Message
-              <textarea className="input" name="message" rows={5} value={form.message} onChange={change} required />
+            <label className="block text-muted">Message
+              <textarea className="input" name="message" rows={4} value={form.message} onChange={change} required />
             </label>
             <div className="hidden" aria-hidden="true">
               <label>Company<input name="company" value={form.company} onChange={change} autoComplete="off" tabIndex={-1} /></label>
             </div>
             {siteKey && <div ref={captcha} />}
-            <button type="submit" disabled={state === 'sending'} className="btn btn-main w-full disabled:opacity-70">
+            <button type="submit" disabled={state === 'sending'} className="btn btn-main px-8 disabled:opacity-70">
               <HiPaperAirplane className="h-5 w-5 rotate-90" aria-hidden="true" /> {state === 'sending' ? 'Sending' : 'Send Message'}
             </button>
             <p role="status" className={state === 'failed' || state === 'sent' ? 'font-medium' : 'hidden'}>

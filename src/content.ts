@@ -120,12 +120,19 @@ export const projects: Project[] = [
   },
 ];
 
-export const cases: { seen: string; code?: string; cause: string; area: string }[] = [
-  { seen: 'One user could not sign in, while everyone else could', code: 'INVALID_VALUE', area: 'PingOne', cause: 'The single sign-on setup was fine. That user’s directory record was stale or malformed, so PingOne rejected the username.' },
-  { seen: 'Microsoft sign-in stopped before the login page', code: 'AADSTS500113', area: 'Entra ID', cause: 'The app had no reply URL registered, so Microsoft had nowhere to send people back to. I also wrote the plain-language explanation for the customer.' },
-  { seen: 'A database backup refused to restore', area: 'SQL Server', cause: 'It was taken on SQL Server 2022 and the target ran 2019, which cannot read newer backups. I laid out the migration options for a large database.' },
-  { seen: 'Transactions kept deadlocking', area: 'SQL Server', cause: 'I traced the deadlocks and recommended read committed snapshot isolation, so reads stop blocking writes. I wrote it up for engineers and for the customer.' },
-  { seen: 'Server errors always arrived in pairs', code: 'UT005023', area: 'WildFly', cause: 'Clients were disconnecting mid-request, and each dropped call logged two failures. A related error came from proxy and load balancer timeouts.' },
+export interface Case { seen: string; at: string; area: string; code?: string; cause: string }
+
+export const cases: Case[] = [
+  { seen: 'Customer reports that needed proof before Engineering could act', at: 'Clipboard Health', area: 'Datadog, SQL', cause: 'I traced them through Datadog logs, internal dashboards and SQL, reproduced the bugs, and escalated each one with the evidence attached.' },
+  { seen: 'One user could not sign in, while everyone else could', at: 'AARO Systems', area: 'PingOne', code: 'INVALID_VALUE', cause: 'The single sign-on setup was fine. That user’s directory record was stale or malformed, so PingOne rejected the username.' },
+  { seen: 'The same incidents kept coming back', at: 'Clipboard Health', area: 'Root cause analysis', cause: 'I ran root cause analysis and post-incident reviews, and turned each issue into a lesson the team could use. Recurrence dropped, and monitoring improved by 25%.' },
+  { seen: 'Transactions kept deadlocking', at: 'AARO Systems', area: 'SQL Server', cause: 'I traced the deadlocks and recommended read committed snapshot isolation, so reads stop blocking writes. I wrote it up for engineers and for the customer.' },
+  { seen: 'Fixes were taking too long to land', at: 'Clipboard Health', area: 'Incident response', cause: 'I implemented fixes where appropriate and tested them before handing over to Engineering for final review, improving mean time to resolution by 30%.' },
+  { seen: 'Server errors always arrived in pairs', at: 'AARO Systems', area: 'WildFly', code: 'UT005023', cause: 'Clients were disconnecting mid-request, and each dropped call logged two failures. A related error came from proxy and load balancer timeouts.' },
+  { seen: 'Outages had to be caught before customers felt them', at: 'Clipboard Health', area: 'Datadog, Hex', cause: 'I monitor production through Datadog and live Hex dashboards, act on alerts early, and manage live incidents from detection to resolution with Support, Engineering and Product.' },
+  { seen: 'Microsoft sign-in stopped before the login page', at: 'AARO Systems', area: 'Entra ID', code: 'AADSTS500113', cause: 'The app had no reply URL registered, so Microsoft had nowhere to send people back to. I also wrote the plain-language explanation for the customer.' },
+  { seen: 'Releases only went out once a month', at: 'Projects', area: 'Argo CD', cause: 'I set up GitOps workflows with Argo CD, with Helm and GitHub Actions handling the rollouts. Releases moved from monthly to weekly.' },
+  { seen: 'Packets were being lost across a multi-site network', at: 'Electroserve', area: 'BGP, OSPF', cause: 'I optimized BGP, OSPF and VLANs across 25+ endpoints, reducing packet loss by 20% and keeping availability at 99.99%.' },
 ];
 
 export const experience = [
@@ -143,39 +150,27 @@ export const experience = [
     ],
   },
   {
-    title: 'Associate DevOps Engineer',
-    company: 'AARO Systems',
-    period: 'June 2023 - June 2025',
-    description: 'Refactored a monolith into microservices, reducing deployment time by 40%, and automated the infrastructure and pipelines around it.',
-    points: [
-      'Managed Jenkins and GitHub Actions CI/CD.',
-      'Automated infrastructure with Terraform and Ansible, and deployed to Kubernetes with Helm and ArgoCD.',
-      'Secured and routed APIs with Apigee and NGINX.',
-      'Monitored systems with Prometheus and Grafana.',
-    ],
-  },
-  {
-    title: 'Technical Support Consultant',
+    title: 'System Upgrade Consultant',
     company: 'AARO Systems',
     period: 'Feb 2022 - June 2025',
-    description: 'Supported Orange cloud infrastructure for 15+ workloads, improving availability by 15%, and led customers through system upgrades.',
+    description: 'Worked with developers and senior DevOps Engineers to refactor a legacy monolith into cloud-native microservices, cutting deployment time by 40% and improving scalability.',
     points: [
-      'Integrated PingOne SSO on CloudFront for 5,000+ users.',
-      'Tested APIs and resolved SQL database upgrade issues, reducing downtime by 25%.',
-      'Re-architected networks, reducing incidents by 35%.',
-      'Worked on a WildFly upgrade, including the move from jTDS to Microsoft’s JDBC driver.',
-      'Turned recurring post go-live issues into better documentation, templates and support processes.',
+      'Troubleshot web applications, APIs, CI/CD pipelines, and Kubernetes-based services, reducing recurring client incidents through root cause analysis and permanent fixes.',
+      'Provided one-touch resolution for common operational and application issues across multi-cloud SaaS environments.',
+      'Configured and supported API gateways (Apigee, NGINX ingress controllers) to manage routing, load balancing, and security for microservices.',
+      'Supported and troubleshot web applications, RESTful APIs, and SQL database upgrades, resolving complex incidents and reducing downtime by 25%.',
+      'Analyzed recurring post go-live issues and recommended improvements to documentation, templates, and support processes.',
     ],
   },
   {
     title: 'Network Engineer/Ass. ICT Project Manager',
-    company: 'Electroserve Ltd',
+    company: 'Electroserve Limited',
     period: 'Nov 2019 - Dec 2021',
-    description: 'Implemented BGP, OSPF and VLANs across 25+ endpoints, ensuring 99.99% availability, and oversaw ICT projects delivering secure, scalable solutions.',
+    description: 'Deployed, supported, and troubleshot enterprise network and security systems for multi-site customers.',
     points: [
-      'Configured and troubleshot IP networks, CCTV, and access control with SMS alerts and mobile surveillance, boosting security responsiveness by 60%.',
-      'Reduced packet loss by 20%.',
-      'Documented configurations, incident resolutions and procedures for ongoing support.',
+      'Implemented and optimized multi-protocol networks (BGP, OSPF, VLANs) across 25+ endpoints, ensuring 99.99% availability and reducing packet loss by 20%.',
+      'Oversaw ICT infrastructure projects, delivering secure, scalable and reliable solutions that met technical standards.',
+      'Documented configurations, incident resolutions, and operational procedures to support knowledge transfer.',
     ],
   },
 ];
@@ -204,10 +199,3 @@ export const stats = [
 ];
 
 export const competencies = ['Cloud Architecture', 'Containerization & Orchestration', 'CI/CD & Automation', 'Security & Compliance', 'Monitoring & Observability'];
-
-export const heroChips: { icon: IconType; name: string; color: string }[] = [
-  { icon: SiKubernetes, name: 'Kubernetes', color: '#4c82f7' },
-  { icon: SiTerraform, name: 'Terraform', color: '#9b6bff' },
-  { icon: FaDocker, name: 'Docker', color: '#2f9bf0' },
-  { icon: SiArgo, name: 'Argo CD', color: '#f27a4b' },
-];

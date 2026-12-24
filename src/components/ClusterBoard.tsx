@@ -39,7 +39,7 @@ const ClusterBoard = () => {
             {Array.from({ length: MAX }, (_, slot) => {
               const live = c.pods.some((p) => p.slot === slot && p.status === 'Running');
               const y = 21 + slot * ROW;
-              return <path key={slot} className={live ? 'live' : undefined} data-busy={load > TARGET_CPU} d={`M0 ${HEIGHT / 2} C55 ${HEIGHT / 2} 45 ${y} 100 ${y}`} />;
+              return <path key={slot} className={live ? `live hue${slot + 1}` : undefined} data-busy={load > TARGET_CPU} d={`M0 ${HEIGHT / 2} C55 ${HEIGHT / 2} 45 ${y} 100 ${y}`} />;
             })}
           </svg>
           <ul className="pods" aria-label="Pods">
@@ -47,7 +47,7 @@ const ClusterBoard = () => {
               const p = c.pods.find((x) => x.slot === slot);
               if (!p) return <li key={`free-${slot}`} className="pod" data-s="Empty"><i /><span>Free</span></li>;
               return (
-                <li key={`pod-${p.id}`} className="pod" data-s={p.status}>
+                <li key={`pod-${p.id}`} className={`pod hue${slot + 1}`} data-s={p.status}>
                   <i />
                   <span className="truncate font-mono">{p.name}<span className="hidden text-muted sm:inline"> v{p.version}</span></span>
                   <span className="text-muted">{p.status}</span>
@@ -63,7 +63,7 @@ const ClusterBoard = () => {
       </div>
       <p className="mt-6 text-sm text-muted">
         A simulation in your browser. The {MIN} to {MAX} pod range and {TARGET_CPU}% CPU target come from{' '}
-        <a className="text-text underline underline-offset-4 hover:text-blue" href="https://github.com/paulmaina/devops-playground/blob/main/k8s/hpa-backend.yaml" target="_blank" rel="noreferrer">a real autoscaler in my repo</a>.
+        <a className="text-text underline underline-offset-4 hover:text-accent" href="https://github.com/paulmaina/devops-playground/blob/main/k8s/hpa-backend.yaml" target="_blank" rel="noreferrer">a real autoscaler in my repo</a>.
       </p>
     </div>
   );
