@@ -53,6 +53,9 @@
   .section { @apply py-20 sm:py-28; }
   .grad { background-image: linear-gradient(100deg, rgb(var(--blue)), rgb(var(--violet))); }
   .grad-text { @apply grad bg-clip-text text-transparent; padding-bottom: .12em; }
+  /* One size per heading level: section titles are in Heading.tsx, parts of a section use h-part, cards and entries use h-item */
+  .h-part { @apply text-2xl font-semibold leading-tight sm:text-3xl; }
+  .h-item { @apply text-lg font-semibold leading-snug; }
   .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 font-medium; transition: transform .15s ease, border-color .2s, background-color .2s, box-shadow .25s; }
   .btn:active { transform: scale(.97); }
   .btn-main { @apply text-white; background-image: linear-gradient(100deg, #2563eb, #7c3aed); }
@@ -91,10 +94,12 @@
 
 /* About: the desk picture with live screens floating over it */
 .desk { position: relative; transform: perspective(1100px) rotateX(calc(var(--ry, 0) * -5deg)) rotateY(calc(var(--rx, 0) * 7deg)); transition: transform .4s cubic-bezier(.2, .7, .3, 1); }
-/* The picture has no frame. On the light page the dark wall is masked out, leaving Paul, the screens and the desk */
-.desk img { display: block; width: 100%; height: auto; -webkit-mask: url('./assets/desk-mask.webp') 0 0 / 100% 100% no-repeat; mask: url('./assets/desk-mask.webp') 0 0 / 100% 100% no-repeat; }
+/* The picture has no frame. The light page uses a cut-out with the dark wall removed */
+.desk img { display: block; width: 100%; height: auto; }
+.desk .night, .dark .desk .day { display: none; }
+.dark .desk .night { display: block; }
 /* On the dark page all four sides ease out instead. The top fade stays short to keep the hair clear */
-.dark .desk img {
+.desk .night {
   --x: linear-gradient(90deg, transparent, rgb(0 0 0 / .08) 4%, rgb(0 0 0 / .5) 11%, rgb(0 0 0 / .92) 18%, #000 23%, #000 84%, rgb(0 0 0 / .9) 88%, rgb(0 0 0 / .5) 93%, rgb(0 0 0 / .08) 98%, transparent);
   --y: linear-gradient(transparent, rgb(0 0 0 / .1) 1.5%, rgb(0 0 0 / .5) 4.5%, rgb(0 0 0 / .92) 7.5%, #000 9%, #000 72%, rgb(0 0 0 / .9) 78%, rgb(0 0 0 / .5) 87%, rgb(0 0 0 / .08) 96%, transparent);
   -webkit-mask: var(--x), var(--y); mask: var(--x), var(--y); -webkit-mask-composite: source-in; mask-composite: intersect; }

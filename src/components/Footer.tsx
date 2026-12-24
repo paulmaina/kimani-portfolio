@@ -12,11 +12,11 @@ const Footer = () => (
         <Socials />
       </div>
       <div>
-        <h3 className="font-semibold">Quick Links</h3>
+        <h3 className="h-item">Quick Links</h3>
         <ul className="mt-2">{nav.map((n) => <li key={n.id}><a className="inline-flex min-h-[38px] items-center text-muted hover:text-text" href={`#${n.id}`}>{n.label}</a></li>)}</ul>
       </div>
       <div>
-        <h3 className="font-semibold">Competencies</h3>
+        <h3 className="h-item">Competencies</h3>
         <ul className="mt-2 text-muted">{competencies.map((c) => <li key={c} className="flex min-h-[38px] items-center">{c}</li>)}</ul>
       </div>
     </div>

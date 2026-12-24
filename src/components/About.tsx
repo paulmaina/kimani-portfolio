@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import desk from '../assets/paul-desk.webp';
+import deskLight from '../assets/paul-desk-light.webp';
 import { about, path, skills } from '../content';
 import { spotlight } from '../spotlight';
 import Heading from './Heading';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const deskAlt = 'Paul working at his desk, with code and dashboards on the screens';
 
 const session = [
   ['kubectl get pods', 'web  2/2  Running'],
@@ -50,7 +53,9 @@ const Desk = () => {
     <div className="relative -mx-5 sm:mx-0 lg:-ml-8 lg:-mr-12" onPointerMove={tilt} onPointerLeave={rest}>
       <div className="halo" />
       <div className="desk">
-        <img src={desk} width={1280} height={1024} loading="lazy" alt="Paul working at his desk, with code and dashboards on the screens" />
+        {/* Only the picture for the current theme is shown; the other is not downloaded until it is needed */}
+        <img src={desk} className="night" width={1280} height={1024} loading="lazy" alt={deskAlt} />
+        <img src={deskLight} className="day" width={1280} height={1024} loading="lazy" alt={deskAlt} />
         <div aria-hidden="true">
           <div className="glass left-6 top-[-24px] flex gap-4 px-4 py-2.5 text-[0.8125rem] font-medium sm:left-8 sm:top-1">
             {['Build', 'Test', 'Deploy'].map((s) => <span key={s} className="stage flex items-center gap-2"><i />{s}</span>)}
@@ -99,7 +104,7 @@ const Path = () => {
         <li key={p.year} className={`hue${[1, 5, 2, 3, 4][i]} ${p.branch ? 'up' : ''}`} data-on={on === i} onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(i)} onClick={() => setOn(i)}>
           <span className="dot" />
           <p className="font-mono text-sm text-hue">{p.year}{p.branch ? <span className="text-muted"> branch</span> : i === last && <span className="text-muted"> now</span>}</p>
-          <h4 className="mt-1 font-semibold leading-snug">{p.title}</h4>
+          <h4 className="h-item mt-1">{p.title}</h4>
           <p className="text-[0.9375rem] text-hue">{p.place}</p>
           <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{p.note}</p>
         </li>
@@ -114,11 +119,11 @@ const About = () => (
       <Heading title="About Me" text={about.intro} />
       <div className="grid items-center gap-x-16 gap-y-20 lg:grid-cols-[1fr_1.12fr]">
         <div>
-          <h3 className="mb-7 text-2xl font-semibold sm:text-3xl">My Story</h3>
+          <h3 className="h-part mb-7">My Story</h3>
           {about.story.map(({ title, icon: Icon, text }, i) => (
             <article key={title} className={`chapter hue${[1, 2, 3][i]}`}>
               <span><Icon className="h-[22px] w-[22px]" aria-hidden="true" /></span>
-              <h4 className="pt-2 text-lg font-semibold">{title}</h4>
+              <h4 className="h-item pt-2.5">{title}</h4>
               <p className="mt-2 text-[0.9688rem] text-muted">{text}</p>
             </article>
           ))}
@@ -126,13 +131,13 @@ const About = () => (
         <Desk />
       </div>
 
-      <div className="mt-28 sm:mt-32"><h3 className="mb-10 text-center text-2xl font-semibold sm:text-3xl lg:mb-6">The path so far</h3><Path /></div>
+      <div className="mt-28 sm:mt-32"><h3 className="h-part mb-10 text-center lg:mb-6">The path so far</h3><Path /></div>
 
-      <h3 className="mb-10 mt-24 text-center text-2xl font-semibold sm:text-3xl">Skills & Technologies</h3>
+      <h3 className="h-part mb-10 mt-24 text-center">Skills & Technologies</h3>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" onPointerMove={spotlight}>
         {skills.map(({ category, icon: Icon, technologies }, i) => (
           <article key={category} className={`card p-6 hue${[1, 3, 2, 5, 4][i % 5]}`}>
-            <h4 className="flex items-center gap-3 text-lg font-semibold">
+            <h4 className="h-item flex items-center gap-3">
               <Icon className="h-6 w-6 shrink-0 text-hue" aria-hidden="true" /> {category}
             </h4>
             <ul className="mt-4 flex flex-wrap gap-1.5">{technologies.map((t) => <li key={t} className="tag">{t}</li>)}</ul>

@@ -41,12 +41,12 @@ const Resume = () => {
 
         <div className="grid gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_21rem] xl:gap-x-20 2xl:grid-cols-[minmax(0,1fr)_25rem]">
           <div>
-            <h3 className="flex items-center gap-3 text-2xl font-semibold"><HiBriefcase className="h-6 w-6 text-blue" aria-hidden="true" /> Professional Experience</h3>
+            <h3 className="h-part flex items-center gap-3"><HiBriefcase className="h-7 w-7 text-blue" aria-hidden="true" /> Professional Experience</h3>
             <ol className="mt-8 border-l border-line">
               {experience.map((job, i) => (
                 <li key={job.title} className="relative pb-10 pl-7 last:pb-0">
                   <span className={`absolute -left-[6px] top-[9px] h-[11px] w-[11px] rounded-full ${i ? 'border-2 border-blue bg-bg' : 'grad'}`} />
-                  <h4 className="text-xl font-semibold leading-snug">{job.title}</h4>
+                  <h4 className="h-item">{job.title}</h4>
                   <p className="mt-1 flex flex-wrap gap-x-4"><span className={`font-medium text-hue hue${[3, 2, 5][i]}`}>{job.company}</span><span className="text-muted">{job.period}</span></p>
                   <p className="mt-2 max-w-3xl text-muted">{job.description}</p>
                   <div id={`job-${i}`} className="fold" data-open={open === i}>
@@ -63,10 +63,10 @@ const Resume = () => {
                 </li>
               ))}
             </ol>
-            <h3 className="mt-14 flex items-center gap-3 text-2xl font-semibold"><HiAcademicCap className="h-6 w-6 text-blue" aria-hidden="true" /> Education</h3>
+            <h3 className="h-part mt-14 flex items-center gap-3"><HiAcademicCap className="h-7 w-7 text-blue" aria-hidden="true" /> Education</h3>
             <div className="relative mt-8 border-l border-line pl-7">
               <span className="absolute -left-[6px] top-[9px] h-[11px] w-[11px] rounded-full border-2 border-blue bg-bg" />
-              <h4 className="text-xl font-semibold leading-snug">{education.degree}</h4>
+              <h4 className="h-item">{education.degree}</h4>
               <p className="mt-1 flex flex-wrap gap-x-4"><span className="font-medium text-blue">{education.school}</span><span className="text-muted">{education.period}</span></p>
               <p className="mt-2 text-muted">{education.description}</p>
             </div>
@@ -74,11 +74,11 @@ const Resume = () => {
 
           <aside className="space-y-5" onPointerMove={spotlight}>
             <div className="card p-6">
-              <h3 className="flex items-center gap-3 text-xl font-semibold"><PiCertificateDuotone className="h-6 w-6 text-blue" aria-hidden="true" /> Certifications</h3>
+              <h3 className="h-item flex items-center gap-3"><PiCertificateDuotone className="h-6 w-6 text-blue" aria-hidden="true" /> Certifications</h3>
               <ul className="mt-4 divide-y divide-line">{certifications.map((c) => <li key={c} className="py-3 text-[0.9375rem] leading-snug last:pb-0">{c}</li>)}</ul>
             </div>
             <div className="card p-6">
-              <h3 className="text-xl font-semibold">Quick Stats</h3>
+              <h3 className="h-item">Quick Stats</h3>
               <dl className="mt-4 space-y-4">
                 {stats.map((s) => (
                   <div key={s.label} className="flex items-baseline justify-between gap-4">
