@@ -31,6 +31,7 @@ const places = [
   'right-[-1%] top-[14%] min-[1360px]:right-[-9%]',
   'left-[-6%] top-[62%] min-[1360px]:left-[-20%]',
   'right-[-5%] top-[56%] min-[1360px]:right-[-15%]',
+  'right-[-2%] top-[82%] min-[1360px]:right-[-10%]',
 ];
 
 const Hero = () => {
@@ -65,7 +66,7 @@ const Hero = () => {
             <span className="sr-only">{hero.roles.join(', ')}</span>
             <span aria-hidden="true">{role}<span className="caret" /></span>
           </p>
-          <p className="mx-auto mt-6 max-w-xl text-lg font-medium lg:mx-0 lg:text-xl xl:max-w-2xl xl:text-2xl">{hero.tagline}</p>
+          <p className="mx-auto mt-6 max-w-xl text-lg font-medium [text-wrap:balance] lg:mx-0 lg:text-xl xl:max-w-2xl xl:text-2xl">{hero.tagline}</p>
           <p className="mx-auto mt-4 max-w-xl text-muted lg:mx-0 xl:max-w-2xl xl:text-lg">{hero.text}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <a href="#contact" className="btn btn-main">Get In Touch</a>

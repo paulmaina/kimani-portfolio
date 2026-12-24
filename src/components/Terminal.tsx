@@ -5,6 +5,7 @@ const commands: Record<string, { about: string; run: () => string[] }> = Object.
   help: { about: 'list the commands', run: () => Object.entries(commands).map(([k, v]) => `${k.padEnd(12)}${v.about}`) },
   whoami: { about: 'who I am', run: () => ['Paul Kimani, Nairobi', hero.roles.join(' / '), '', about.intro] },
   skills: { about: 'what I work with', run: () => skills.map((s) => `${s.category}: ${s.technologies.slice(0, 5).join(', ')}`) },
+  ai: { about: 'how I work with AI', run: () => { const s = about.story.find((c) => c.points); return s ? [s.text, '', ...(s.points ?? []).map(([area, how]) => `${area}: ${how}`)] : []; } },
   projects: { about: 'what I have built', run: () => projects.map((p) => `${p.title}${p.inProgress ? ' (in progress)' : ''}`) },
   experience: { about: 'where I have worked', run: () => experience.map((e) => `${e.period.padEnd(24)}${e.title}, ${e.company}`) },
   certs: { about: 'my certifications', run: () => certifications },
@@ -70,7 +71,7 @@ const Terminal = () => {
         </form>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        {['help', 'skills', 'projects', 'experience', 'certs', 'contact', 'clear'].map((k) => (
+        {['help', 'skills', 'ai', 'projects', 'experience', 'certs', 'contact', 'clear'].map((k) => (
           <button key={k} type="button" onClick={() => run(k)} className="min-h-[40px] rounded-full border border-line px-4 font-mono text-sm text-muted transition-colors hover:border-blue hover:text-text">{k}</button>
         ))}
       </div>

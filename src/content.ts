@@ -2,9 +2,9 @@
 import type { IconType } from 'react-icons';
 import { FaAws, FaCloud, FaDocker, FaNetworkWired } from 'react-icons/fa';
 import { FaKey, FaMagnifyingGlassChart, FaHeadset, FaDatabase } from 'react-icons/fa6';
-import { TbAutomation, TbInfinity, TbFileText, TbMicrophone, TbMovie, TbChecks, TbReceipt, TbFileSpreadsheet, TbUserCheck, TbRoute, TbSeeding, TbSettingsAutomation, TbSunrise } from 'react-icons/tb';
+import { TbAutomation, TbInfinity, TbFileText, TbMicrophone, TbMovie, TbChecks, TbReceipt, TbFileSpreadsheet, TbUserCheck, TbRoute, TbSeeding, TbSettingsAutomation, TbSparkles, TbSunrise } from 'react-icons/tb';
 import {
-  SiAnsible, SiArgo, SiDatadog, SiFastapi, SiGithubactions, SiGitlab, SiGooglecloud, SiGrafana, SiHelm, SiJenkins, SiKubernetes, SiLinux,
+  SiAnsible, SiArgo, SiClaude, SiCloudflareworkers, SiDatadog, SiFastapi, SiGithubactions, SiGitlab, SiGooglecloud, SiGrafana, SiHelm, SiJenkins, SiKubernetes, SiLinux,
   SiNginx, SiOpentelemetry, SiOracle, SiPrometheus, SiPython, SiReact, SiTerraform, SiVercel,
 } from 'react-icons/si';
 
@@ -28,27 +28,35 @@ export const nav = [
 ];
 
 export const hero = {
-  roles: ['DevOps Engineer', 'Cloud Engineer', 'Technical Support Engineer'],
-  tagline: 'Automating secure, scalable cloud solutions through DevOps excellence.',
-  text: 'I build modern, resilient infrastructure by automating deployments, integrating secure APIs, and implementing DevSecOps best practices. With experience across AWS, GCP, Oracle Cloud, containerization, K8s, GitOps, and CI/CD pipelines, I design systems that are efficient, secure, and built to scale.',
+  roles: ['DevOps Engineer', 'Cloud Engineer', 'Technical Support Engineer', 'AI Automation Builder'],
+  tagline: 'Automating secure, scalable cloud solutions with DevOps and AI.',
+  text: 'I build modern, resilient infrastructure by automating deployments, integrating secure APIs, and implementing DevSecOps best practices, with AI built in. With experience across AWS, GCP, Oracle Cloud, containerization, K8s, GitOps, and CI/CD pipelines, I design systems that are efficient, secure, and built to scale.',
 };
 
 export const tools: { name: string; icon: IconType }[] = [
   { name: 'Kubernetes', icon: SiKubernetes }, { name: 'Docker', icon: FaDocker }, { name: 'Terraform', icon: SiTerraform },
-  { name: 'Argo CD', icon: SiArgo }, { name: 'AWS', icon: FaAws }, { name: 'Google Cloud', icon: SiGooglecloud },
-  { name: 'Oracle Cloud', icon: SiOracle }, { name: 'GitHub Actions', icon: SiGithubactions }, { name: 'GitLab CI/CD', icon: SiGitlab },
+  { name: 'Argo CD', icon: SiArgo }, { name: 'Claude', icon: SiClaude }, { name: 'AWS', icon: FaAws }, { name: 'Google Cloud', icon: SiGooglecloud },
+  { name: 'Oracle Cloud', icon: SiOracle }, { name: 'GitHub Actions', icon: SiGithubactions }, { name: 'Workers AI', icon: SiCloudflareworkers }, { name: 'GitLab CI/CD', icon: SiGitlab },
   { name: 'Jenkins', icon: SiJenkins }, { name: 'Ansible', icon: SiAnsible }, { name: 'Helm', icon: SiHelm },
   { name: 'Prometheus', icon: SiPrometheus }, { name: 'Grafana', icon: SiGrafana }, { name: 'Datadog', icon: SiDatadog },
   { name: 'OpenTelemetry', icon: SiOpentelemetry }, { name: 'NGINX', icon: SiNginx }, { name: 'Python', icon: SiPython }, { name: 'Linux', icon: SiLinux },
 ];
 
 export const about = {
-  intro: 'A passionate DevOps Engineer with 5+ years of experience designing and automating scalable, secure infrastructure using tools like Docker, Kubernetes, Terraform, and CI/CD pipelines to power high-impact digital solutions.',
+  intro: 'A passionate DevOps Engineer with 5+ years of experience designing and automating scalable, secure infrastructure using tools like Docker, Kubernetes, Terraform, and CI/CD pipelines, and using AI to power high-impact digital solutions.',
   story: [
-    { title: 'Where it started', icon: TbSeeding, text: 'I’m a DevOps Engineer passionate about automating infrastructure and building secure, scalable systems. My journey started with a curiosity for how systems work and how to make them better. From traditional monolithic architecture to cloud-native microservices deployments, I’ve always been drawn to solving complex problems through smart design and clean automation.' },
-    { title: 'How I work', icon: TbSettingsAutomation, text: 'I focus on the intersection of functionality and reliability, using tools like Kubernetes, Docker, Terraform, and CI/CD pipelines to streamline delivery and improve system resilience. I approach work with clear communication, collaboration, and a commitment to continuous learning.' },
-    { title: 'After hours', icon: TbSunrise, text: 'Outside of work, I stay sharp by exploring cloud tech, cybersecurity, and scripting through hands-on projects, videos and labs. Whether I’m automating on Linux, fine-tuning YAML, or learning something new before sunrise, I stay curious, focused, and driven to keep building better systems.' },
-  ],
+    { title: 'Where it started', icon: TbSeeding, text: 'I’m a DevOps Engineer passionate about automating infrastructure and building secure, scalable systems. My journey started with a curiosity for how systems work and how to make them better. It has taken me from traditional monoliths to cloud-native microservices, and now to putting AI to work alongside the DevOps tools I know well.' },
+    {
+      title: 'How I work with AI', icon: TbSettingsAutomation,
+      text: 'I bring AI into the tools I already use, like Kubernetes, Docker, Terraform and CI/CD pipelines. It speeds up the work, but I check every result and make the final call.',
+      points: [
+        ['DevOps', 'Drafting pipelines, manifests and tests, then reviewing every change before it ships.'],
+        ['Cloud', 'Writing and reviewing infrastructure as code, and catching risks before anything is applied.'],
+        ['Technical support', 'Reading logs, shaping SQL queries and getting to the root cause faster.'],
+      ],
+    },
+    { title: 'After hours', icon: TbSunrise, text: 'Outside of work, I build my own tools with AI. My AI Video Editor uses AI models to write prompts, draw scenes, and check their quality. Whether I’m automating on Linux, fine-tuning YAML, or learning something new before sunrise, I stay curious, focused, and driven to keep building better systems.' },
+  ] as { title: string; icon: IconType; text: string; points?: [string, string][] }[],
 };
 
 // The career path under My Story, drawn like a git history. Dates come from the resume.
@@ -57,22 +65,27 @@ export const path: { year: string; title: string; place: string; note: string; b
   { year: '2019', title: 'Network Engineer', place: 'Electroserve', note: 'BGP, OSPF and VLANs across 25+ endpoints, with 99.99% availability.' },
   { year: '2022', title: 'System Upgrade Consultant', place: 'AARO Systems', note: 'Helped move a legacy monolith to cloud-native microservices, cutting deployment time by 40%.' },
   { year: '2025', title: 'Technical Support Engineer', place: 'Clipboard Health', note: 'Datadog, SQL and live incidents, from detection to resolution.' },
-  { year: '2026', title: 'My own tools', place: 'Side projects', note: 'The AI Video Editor, and HakikiTax in progress.', branch: true },
+  { year: '2026', title: 'My own tools', place: 'Side projects', note: 'Built with AI: the AI Video Editor, and HakikiTax in progress.', branch: true },
 ];
 
+// AI tags are picked out in colour, here and on the projects
+export const isAi = (tag: string) => /\bAI\b|LLM|Claude|Whisper/.test(tag);
+
+// The first card is about AI and runs the full width
 export const skills: { category: string; icon: IconType; technologies: string[] }[] = [
+  { category: 'AI in DevOps, Cloud and Support', icon: TbSparkles, technologies: ['AI Coding Agents', 'Claude Code', 'LLM APIs', 'Prompt Writing', 'Cloudflare Workers AI', 'Vision & Speech Models', 'Spending Caps', 'Backup Services', 'Human Review'] },
   { category: 'Computer Networking and Security', icon: FaNetworkWired, technologies: ['OSI & TCP/IP Models', 'IP Addressing & Subnetting', 'Routing & Switching', 'DNS', 'Network Security', 'Cryptography'] },
   { category: 'Cloud Platforms', icon: FaCloud, technologies: ['AWS', 'GCP', 'Oracle Cloud', 'Compute', 'Storage & Databases', 'Networking & IAM', 'Serverless', 'IaC', 'DaaS'] },
-  { category: 'CI/CD', icon: TbInfinity, technologies: ['GitLab CI/CD', 'GitHub Actions', 'Jenkins', 'Workflow Automation', 'Artifact Management', 'Pipeline Optimization', 'Linting'] },
-  { category: 'Scripting and Automation', icon: TbAutomation, technologies: ['Bash', 'Python', 'Terraform', 'Ansible', 'Dockerfiles', 'OCI CLI'] },
-  { category: 'Monitoring and Observability', icon: FaMagnifyingGlassChart, technologies: ['Prometheus', 'Grafana', 'Datadog', 'OpenTelemetry', 'EFK & ELK', 'Metrics Collection', 'Distributed Tracing'] },
+  { category: 'CI/CD', icon: TbInfinity, technologies: ['GitLab CI/CD', 'GitHub Actions', 'Jenkins', 'Workflow Automation', 'Artifact Management', 'Pipeline Optimization', 'Linting', 'AI Code Review'] },
+  { category: 'Scripting and Automation', icon: TbAutomation, technologies: ['Bash', 'Python', 'Terraform', 'Ansible', 'Dockerfiles', 'OCI CLI', 'AI Scripting'] },
+  { category: 'Monitoring and Observability', icon: FaMagnifyingGlassChart, technologies: ['Prometheus', 'Grafana', 'Datadog', 'OpenTelemetry', 'EFK & ELK', 'Metrics Collection', 'Distributed Tracing', 'AI Log Analysis'] },
   { category: 'Docker and Podman', icon: FaDocker, technologies: ['Image Optimization', 'Multi-Stage Builds', 'Container Networking', 'Persistent Volumes', 'Docker Compose'] },
   { category: 'Kubernetes', icon: SiKubernetes, technologies: ['Pod Management', 'Declarative Deployments', 'Service Discovery', 'Secrets & ConfigMaps', 'Ingress & TLS Routing', 'Helm Charts'] },
   { category: 'Argo CD', icon: SiArgo, technologies: ['GitOps Sync', 'Application CRDs', 'Automated Rollbacks', 'Multi-Cluster Management', 'Health & Drift Detection'] },
-  { category: 'Terraform', icon: SiTerraform, technologies: ['Modular IaC', 'State Management', 'Remote State', 'Provisioners & Providers', 'Workspaces & Environments', 'CI/CD Integration'] },
+  { category: 'Terraform', icon: SiTerraform, technologies: ['Modular IaC', 'State Management', 'Remote State', 'Provisioners & Providers', 'Workspaces & Environments', 'CI/CD Integration', 'AI Plan Review'] },
   { category: 'APIs and Identity', icon: FaKey, technologies: ['Apigee', 'NGINX Ingress', 'OAuth 2.0', 'OIDC', 'SAML', 'PingOne', 'Entra ID'] },
-  { category: 'Databases', icon: FaDatabase, technologies: ['SQL Server', 'PostgreSQL', 'T-SQL', 'Upgrades', 'Deadlock Analysis', 'Backup & Restore'] },
-  { category: 'Support and Incidents', icon: FaHeadset, technologies: ['Root Cause Analysis', 'Incident Management', 'Post-Incident Reviews', 'Zendesk', 'Jira', 'Postman'] },
+  { category: 'Databases', icon: FaDatabase, technologies: ['SQL Server', 'PostgreSQL', 'T-SQL', 'Upgrades', 'Deadlock Analysis', 'Backup & Restore', 'AI Query Drafting'] },
+  { category: 'Support and Incidents', icon: FaHeadset, technologies: ['Root Cause Analysis', 'Incident Management', 'Post-Incident Reviews', 'Zendesk', 'Jira', 'Postman', 'AI Troubleshooting'] },
 ];
 
 export interface Project {
@@ -88,11 +101,11 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Personal Portfolio & Technical Showcase',
-    description: 'DevOps-focused personal portfolio showcasing cloud, automation, and container projects, built with React and FastAPI, featuring a secure contact backend and continuous deployment workflows.',
+    description: 'DevOps-focused personal portfolio showcasing cloud, automation, and container projects, built with React, FastAPI and an AI coding agent, featuring a secure contact backend and continuous deployment workflows.',
     flow: [SiReact, SiFastapi, SiVercel],
     liveUrl: 'https://paulkimani.vercel.app/',
     githubUrl: 'https://github.com/paulmaina/kimani-portfolio',
-    tags: ['React', 'FastAPI', 'Supabase', 'CI/CD'],
+    tags: ['React', 'FastAPI', 'Google Sheets', 'CI/CD', 'AI Coding Agent'],
   },
   {
     title: 'Always Free Kubernetes Platform with Terraform & GitOps',
@@ -115,17 +128,17 @@ export const projects: Project[] = [
   },
   {
     title: 'AI Video Editor',
-    description: 'A Python tool that turns a text script into narrated, captioned videos. It draws or finds the visuals, records the voice-over and renders wide and vertical cuts.',
+    description: 'A Python tool that turns a text script into narrated, captioned videos. AI models write the prompts, draw the scenes, check each image and record the voice-over, within a daily spending cap.',
     flow: [TbFileText, TbMicrophone, TbMovie],
     githubUrl: 'https://github.com/paulmaina/Keymoney-Content-Pipeline',
-    tags: ['Python', 'FFmpeg', 'Remotion', 'Workers AI'],
+    tags: ['Python', 'FFmpeg', 'Remotion', 'Workers AI', 'LLMs', 'Whisper'],
   },
   {
     title: 'HakikiTax',
     description: 'An app to help Kenyan accountants check a client’s books. Still being built.',
     flow: [TbFileSpreadsheet, TbReceipt, TbChecks],
     inProgress: true,
-    tags: ['JavaScript', 'Cloudflare'],
+    tags: ['JavaScript', 'Cloudflare', 'AI Coding Agent'],
   },
 ];
 
@@ -141,6 +154,7 @@ export const cases: Case[] = [
   { seen: 'Outages had to be caught before customers felt them', at: 'Clipboard Health', area: 'Datadog, Hex', cause: 'I monitor production through Datadog and live Hex dashboards, act on alerts early, and manage live incidents from detection to resolution with Support, Engineering and Product.' },
   { seen: 'Microsoft sign-in stopped before the login page', at: 'AARO Systems', area: 'Entra ID', code: 'AADSTS500113', cause: 'The app had no reply URL registered, so Microsoft had nowhere to send people back to. I also wrote the plain-language explanation for the customer.' },
   { seen: 'Releases only went out once a month', at: 'Projects', area: 'Argo CD', cause: 'I set up GitOps workflows with Argo CD, with Helm and GitHub Actions handling the rollouts. Releases moved from monthly to weekly.' },
+  { seen: 'AI costs and outages could stop a video halfway', at: 'Projects', area: 'Workers AI, Python', cause: 'I set a daily spending cap, cached every image, and added a backup service for when the main one fails. If a run still stops, it picks up from the last finished step.' },
   { seen: 'Packets were being lost across a multi-site network', at: 'Electroserve', area: 'BGP, OSPF', cause: 'I optimized BGP, OSPF and VLANs across 25+ endpoints, reducing packet loss by 20% and keeping availability at 99.99%.' },
 ];
 
@@ -207,11 +221,12 @@ export const stats = [
   { label: 'Happy Clients', value: 20 },
 ];
 
-export const competencies = ['Cloud Architecture', 'Containerization & Orchestration', 'CI/CD & Automation', 'Security & Compliance', 'Monitoring & Observability'];
+export const competencies = ['Cloud Architecture', 'Containerization & Orchestration', 'CI/CD & Automation', 'Security & Compliance', 'Monitoring & Observability', 'AI in DevOps & Support'];
 
 export const heroChips: { icon: IconType; name: string; color: string }[] = [
   { icon: SiKubernetes, name: 'Kubernetes', color: '#4c82f7' },
   { icon: SiTerraform, name: 'Terraform', color: '#9b6bff' },
   { icon: FaDocker, name: 'Docker', color: '#2f9bf0' },
   { icon: SiArgo, name: 'Argo CD', color: '#f27a4b' },
+  { icon: TbSparkles, name: 'AI', color: '#e26bb4' },
 ];
