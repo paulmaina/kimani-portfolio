@@ -63,7 +63,7 @@ const ClusterBoard = () => {
       </div>
       <p className="mt-6 text-sm text-muted">
         A simulation in your browser. The {MIN} to {MAX} pod range and {TARGET_CPU}% CPU target come from{' '}
-        <a className="text-text underline underline-offset-4 hover:text-accent" href="https://github.com/paulmaina/devops-playground/blob/main/k8s/hpa-backend.yaml" target="_blank" rel="noreferrer">a real autoscaler in my repo</a>.
+        <a className="text-text underline underline-offset-4 hover:text-blue" href="https://github.com/paulmaina/devops-playground/blob/main/k8s/hpa-backend.yaml" target="_blank" rel="noreferrer">a real autoscaler in my repo</a>.
       </p>
     </div>
   );

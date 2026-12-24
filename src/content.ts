@@ -199,3 +199,10 @@ export const stats = [
 ];
 
 export const competencies = ['Cloud Architecture', 'Containerization & Orchestration', 'CI/CD & Automation', 'Security & Compliance', 'Monitoring & Observability'];
+
+export const heroChips: { icon: IconType; name: string; color: string }[] = [
+  { icon: SiKubernetes, name: 'Kubernetes', color: '#4c82f7' },
+  { icon: SiTerraform, name: 'Terraform', color: '#9b6bff' },
+  { icon: FaDocker, name: 'Docker', color: '#2f9bf0' },
+  { icon: SiArgo, name: 'Argo CD', color: '#f27a4b' },
+];

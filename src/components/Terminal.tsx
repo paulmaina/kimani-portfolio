@@ -59,19 +59,19 @@ const Terminal = () => {
         <div role="log" aria-live="polite">
           {log.map((e) => (
             <div key={e.id} className="mb-4">
-              <p><span className="text-accent2">paul@nairobi</span> <span className="text-accent">~</span> {e.cmd}</p>
+              <p><span className="text-violet">paul@nairobi</span> <span className="text-blue">~</span> {e.cmd}</p>
               {e.out.map((line, i) => <p key={i} className="min-h-[1.4em] whitespace-pre-wrap text-muted [overflow-wrap:anywhere]">{line}</p>)}
             </div>
           ))}
         </div>
         <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); run(text); }}>
-          <label htmlFor="cmd" className="shrink-0"><span className="text-accent2">paul@nairobi</span> <span className="text-accent">~</span><span className="sr-only"> Type a command</span></label>
+          <label htmlFor="cmd" className="shrink-0"><span className="text-violet">paul@nairobi</span> <span className="text-blue">~</span><span className="sr-only"> Type a command</span></label>
           <input ref={input} id="cmd" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={key} placeholder="type help" autoComplete="off" autoCapitalize="off" spellCheck={false} className="min-h-[32px] w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted/60 sm:text-sm" />
         </form>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         {['help', 'skills', 'projects', 'experience', 'certs', 'contact', 'clear'].map((k) => (
-          <button key={k} type="button" onClick={() => run(k)} className="min-h-[40px] rounded-md border border-line px-4 font-mono text-sm text-muted transition-colors hover:border-accent hover:text-text">{k}</button>
+          <button key={k} type="button" onClick={() => run(k)} className="min-h-[40px] rounded-full border border-line px-4 font-mono text-sm text-muted transition-colors hover:border-blue hover:text-text">{k}</button>
         ))}
       </div>
     </div>

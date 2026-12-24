@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { HiMenu, HiX } from 'react-icons/hi';
+import { HiCode, HiMenu, HiX } from 'react-icons/hi';
 import ThemeToggle from './ThemeToggle';
 import { nav } from '../content';
 
@@ -31,10 +31,10 @@ const Header = () => {
       className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? 'border-line bg-bg/85 backdrop-blur-xl' : 'border-transparent'}`}
       onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
     >
-      <div ref={bar} className="absolute bg-accent inset-x-0 bottom-[-1px] h-px origin-left" style={{ transform: 'scaleX(0)' }} />
+      <div ref={bar} className="grad absolute inset-x-0 bottom-[-1px] h-px origin-left" style={{ transform: 'scaleX(0)' }} />
       <nav className="page flex h-[68px] items-center justify-between" aria-label="Main">
         <a href="#hero" className="flex min-h-[44px] items-center gap-2 text-lg font-semibold tracking-tight">
-          Paul Kimani
+          <HiCode className="h-6 w-6 text-blue" aria-hidden="true" /> Paul Kimani
         </a>
         <div className="flex items-center gap-2">
           <ul className="mr-2 hidden items-center lg:flex">
@@ -42,7 +42,7 @@ const Header = () => {
               <li key={n.id}>
                 <a href={`#${n.id}`} aria-current={active === n.id ? 'true' : undefined} className={`relative flex min-h-[44px] items-center px-3.5 text-[0.9375rem] transition-colors ${active === n.id ? 'text-text' : 'text-muted hover:text-text'}`}>
                   {n.label}
-                  <span className={`absolute bg-accent inset-x-3.5 bottom-1.5 h-[2px] rounded-full transition-opacity ${active === n.id ? 'opacity-100' : 'opacity-0'}`} />
+                  <span className={`grad absolute inset-x-3.5 bottom-1.5 h-[2px] rounded-full transition-opacity ${active === n.id ? 'opacity-100' : 'opacity-0'}`} />
                 </a>
               </li>
             ))}
