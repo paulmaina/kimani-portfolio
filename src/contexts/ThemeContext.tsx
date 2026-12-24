@@ -16,22 +16,15 @@ interface ThemeProviderProps {
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
-    // Check localStorage first, then system preference, default to light
+    // A visitor's own choice wins; the site opens in dark
     try {
       const savedTheme = localStorage.getItem('theme');
       if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
     } catch {
-      // Storage can be blocked; fall through to the system preference
+      // Storage can be blocked; fall through to the default
     }
     
-    // Check system preference
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    }
-    
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {

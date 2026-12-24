@@ -1,24 +1,22 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Work from './components/Work';
-import Problems from './components/Problems';
-import Experience from './components/Experience';
-import Skills from './components/Skills';
+import About from './components/About';
+import Portfolio from './components/Portfolio';
+import Playground from './components/Playground';
+import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 const App = () => (
   <>
-    <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-cable focus:p-3 focus:font-semibold focus:text-[#08262a]">
-      Skip to my work
-    </a>
+    <a href="#about" className="btn btn-main sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">Skip to content</a>
     <Header />
     <main>
       <Hero />
-      <Work />
-      <Problems />
-      <Experience />
-      <Skills />
+      <About />
+      <Portfolio />
+      <Playground />
+      <Resume />
       <Contact />
     </main>
     <Footer />

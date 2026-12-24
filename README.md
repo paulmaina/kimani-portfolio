@@ -12,8 +12,8 @@ A modern, responsive portfolio built with Vite, React, TypeScript, and Tailwind 
 ## Features
 
 - Responsive, accessible UI with light/dark theme toggle
-- A working model of a Kubernetes deployment on the home screen: kill a pod, send traffic or ship a release (`src/cluster.ts`)
-- Work, Problems solved, Experience, Skills and Contact sections, with all of the text in one file (`src/content.ts`)
+- A playground with a model Kubernetes cluster to break (`src/cluster.ts`) and a terminal that answers real commands
+- About, Portfolio, Playground, Resume and Contact sections, with all of the text in one file (`src/content.ts`)
 - Social links (GitHub, LinkedIn) and mailto shortcut
 - Contact form backend with rate limiting and hCaptcha verification
 - Dual backend support: Messages saved to both Supabase and Google Sheets (optional)
@@ -26,8 +26,8 @@ kimani-portfolio/
 │  └─ submit-message.py        # FastAPI app to accept contact messages (Supabase + Google Sheets)
 ├─ src/
 │  ├─ content.ts               # All of the site's text, links and lists: edit here
-│  ├─ cluster.ts               # The cluster model behind the home screen
-│  ├─ components/              # Sections (Hero, ClusterBoard, Work, Problems, Experience, Skills, Contact, Header, Footer)
+│  ├─ cluster.ts               # The cluster model behind the playground
+│  ├─ components/              # Sections (Hero, About, Portfolio, Playground, Resume, Contact, Header, Footer)
 │  ├─ contexts/                # Theme context
 │  ├─ assets/                  # Images
 │  ├─ index.css                # Tailwind entry
@@ -217,7 +217,7 @@ For the backend, deploy the FastAPI app to your preferred environment (e.g., Fly
 
 - Code style: TypeScript with strict, clear naming; lint with ESLint
 - UI uses Tailwind utility classes; prefer readability and consistent spacing
-- The resume button is hidden until a PDF is in `public/` and `resumeUrl` in `src/content.ts` points to it
+- To update the resume, replace `public/Paul_Kimani_Resume.pdf`
 
 ## Troubleshooting
 

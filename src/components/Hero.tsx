@@ -1,36 +1,87 @@
+import { useEffect, useState, type PointerEvent } from 'react';
+import { HiLocationMarker } from 'react-icons/hi';
 import photo from '../assets/paul.webp';
-import ClusterBoard from './ClusterBoard';
+import { hero, heroChips, tools } from '../content';
+import Network from './Network';
+import Socials from './Socials';
 
-const Hero = () => (
-  <section id="top" className="relative overflow-hidden bg-field text-white">
-    <div className="page relative">
-      <svg className="pointer-events-none absolute inset-y-0 left-1/2 hidden h-full w-[1600px] -translate-x-1/2 md:block" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <path className="lead" d="M1610 150 C1420 150 1440 330 1250 330 S1090 90 960 190 S900 520 1010 660" />
-      </svg>
-      <div className="relative grid items-end gap-x-8 md:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:grid-cols-[minmax(0,1fr)_27rem]">
-        <div className="pb-8 pt-10 md:pb-16 md:pt-16">
-          <h1 className="text-[clamp(3.6rem,11vw,8.5rem)] font-black leading-[0.86] tracking-[-0.045em]">
-            Paul<br />Kimani
-          </h1>
-          <p className="mt-7 max-w-[34ch] text-xl font-medium leading-snug sm:text-2xl">
-            DevOps and support engineer in Nairobi. I automate how software ships, and I track down what breaks.
+const useTyped = (words: string[]) => {
+  const [n, setN] = useState(0);
+  const [len, setLen] = useState(words[0].length);
+  const [back, setBack] = useState(false);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const word = words[n];
+    const wait = !back && len === word.length ? 2600 : back ? 32 : 68;
+    const t = setTimeout(() => {
+      if (!back && len === word.length) setBack(true);
+      else if (back && len === 0) { setBack(false); setN((n + 1) % words.length); }
+      else setLen(len + (back ? -1 : 1));
+    }, wait);
+    return () => clearTimeout(t);
+  }, [words, n, len, back]);
+  return words[n].slice(0, len);
+};
+
+const time = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' }).format(new Date());
+
+const places = ['left-[-2%] top-[22%]', 'right-[-1%] top-[14%]', 'left-[-6%] top-[62%]', 'right-[-5%] top-[56%]'];
+
+const Hero = () => {
+  const role = useTyped(hero.roles);
+  const [now, setNow] = useState(time);
+  useEffect(() => { const t = setInterval(() => setNow(time()), 10000); return () => clearInterval(t); }, []);
+
+  const drift = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    e.currentTarget.style.setProperty('--px', String(e.clientX / innerWidth - 0.5));
+    e.currentTarget.style.setProperty('--py', String(e.clientY / innerHeight - 0.5));
+  };
+
+  return (
+    <section id="hero" className="relative overflow-hidden" onPointerMove={drift}>
+      <Network />
+      <div className="page relative grid items-center gap-x-10 gap-y-12 pb-14 pt-28 lg:min-h-[min(48rem,88vh)] lg:grid-cols-[minmax(0,1fr)_25rem] lg:pt-24">
+        <div className="text-center lg:text-left">
+          <p className="inline-flex items-center gap-2 text-[0.9375rem] text-muted">
+            <HiLocationMarker className="h-4 w-4 text-violet" aria-hidden="true" /> Nairobi, Kenya, <time className="tabular-nums text-text">{now}</time>
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#work" className="btn bg-cable text-[#08262a]">See my work</a>
-            <a href="#contact" className="btn border-2 border-white/70 text-white hover:bg-white/10">Get in touch</a>
+          <h1 className="mt-4 text-[clamp(2.6rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
+            Hi, I’m <span className="grad-text whitespace-nowrap">Paul Kimani</span>
+          </h1>
+          <p className="mt-3 min-h-[1.6em] font-mono text-lg sm:text-2xl">
+            <span className="sr-only">{hero.roles.join(', ')}</span>
+            <span aria-hidden="true">{role}<span className="caret" /></span>
+          </p>
+          <p className="mx-auto mt-6 max-w-xl text-lg font-medium lg:mx-0 lg:text-xl">{hero.tagline}</p>
+          <p className="mx-auto mt-4 max-w-xl text-muted lg:mx-0">{hero.text}</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <a href="#contact" className="btn btn-main">Get In Touch</a>
+            <a href="#portfolio" className="btn btn-line">View My Work</a>
           </div>
+          <div className="mt-8 flex justify-center lg:justify-start"><Socials /></div>
         </div>
-        <img
-          src={photo}
-          width={573}
-          height={900}
-          alt="Paul Kimani in a navy suit and light blue shirt"
-          className="mx-auto -mb-10 h-auto w-[64%] max-w-[17rem] self-end md:mx-0 md:-mb-24 md:w-full md:max-w-none"
-        />
+        <div className="relative mx-auto w-[72%] max-w-[23rem] lg:w-full lg:max-w-none">
+          <div className="halo" />
+          <img src={photo} width={573} height={900} alt="Paul Kimani" className="photo relative h-auto w-full" />
+          {heroChips.map(({ icon: Icon, name, color }, i) => (
+            <span key={name} title={name} className={`chip ${places[i]}`} style={{ color, '--d': (i % 2 ? -1 : 1) * (22 + i * 9) } as React.CSSProperties}>
+              <Icon aria-label={name} role="img" />
+            </span>
+          ))}
+        </div>
       </div>
-    </div>
-    <ClusterBoard />
-  </section>
-);
+      <div className="strip relative border-y border-line py-5" aria-label="Tools I work with">
+        <ul>
+          {[...tools, ...tools].map(({ name, icon: Icon }, i) => (
+            <li key={i} aria-hidden={i >= tools.length} className="flex items-center gap-2.5 whitespace-nowrap px-6 text-[0.9375rem] text-muted transition-colors hover:text-text">
+              <Icon className="h-5 w-5" aria-hidden="true" /> {name}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
 
 export default Hero;

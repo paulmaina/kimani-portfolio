@@ -1,14 +1,14 @@
 import { useEffect, useReducer } from 'react';
 import { MAX, MIN, TARGET_CPU, cpu, initial, reduce, running, settled } from '../cluster';
 
-const ROW = 52; // row height plus gap, matching .board in index.css
+const ROW = 50; // row height plus gap, matching .pods in index.css
 const HEIGHT = ROW * MAX - 8;
 
 const ClusterBoard = () => {
   const [c, act] = useReducer(reduce, initial);
   const quiet = settled(c);
 
-  // The clock only runs while something is changing.
+  // The clock only runs while something is changing
   useEffect(() => {
     if (quiet) return;
     const t = setInterval(() => act({ type: 'tick' }), 650);
@@ -19,70 +19,52 @@ const ClusterBoard = () => {
   const load = cpu(c);
 
   return (
-    <div className="board relative">
-      <div className="page grid gap-x-8 gap-y-6 py-8 lg:grid-cols-[15rem_minmax(0,1fr)_19rem] lg:py-10">
-        <div>
-          <h2 className="text-2xl font-extrabold leading-tight">Try to break this cluster</h2>
-          <p className="mt-2 text-[0.95rem] leading-snug text-[#b7d0d1]">
-            Kubernetes heals, scales and updates itself when it is set up well.
-          </p>
-          <div className="mt-5 grid grid-cols-1 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-1">
-            <button type="button" className="btn bg-cable text-[#08262a]" onClick={() => act({ type: 'kill' })} disabled={!up}>Kill a pod</button>
-            <button type="button" className="btn bg-[#12393f] hover:bg-[#1b4b52]" onClick={() => act({ type: 'traffic' })}>Send traffic</button>
-            <button type="button" className="btn bg-[#12393f] hover:bg-[#1b4b52]" onClick={() => act({ type: 'ship' })}>Ship a release</button>
-          </div>
+    <div className="p-5 sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <div className="flex flex-wrap gap-2.5">
+          <button type="button" className="btn btn-main" onClick={() => act({ type: 'kill' })} disabled={!up}>Kill a pod</button>
+          <button type="button" className="btn btn-line" onClick={() => act({ type: 'traffic' })}>Send traffic</button>
+          <button type="button" className="btn btn-line" onClick={() => act({ type: 'ship' })}>Ship a release</button>
         </div>
-
-        <div>
-          <p className="mb-3 flex flex-wrap justify-between gap-x-6 font-semibold">
-            <span>{up ? 'The site is up' : 'The site is down'}: {up} {up === 1 ? 'pod' : 'pods'} ready, {c.desired} wanted</span>
-            <span>Average CPU {load}%</span>
-          </p>
-          <div className="grid grid-cols-[3.25rem_2.5rem_minmax(0,1fr)] sm:grid-cols-[5.5rem_minmax(3rem,7rem)_minmax(0,1fr)]">
-            <div className="grid place-items-center rounded bg-aqua px-1 text-center text-sm font-bold leading-tight text-[#08262a] sm:text-base" style={{ height: HEIGHT }}>
-              <span className="[writing-mode:vertical-rl] sm:[writing-mode:horizontal-tb]">Traffic in</span>
-            </div>
-            <svg className="cables" viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
-              {Array.from({ length: MAX }, (_, slot) => {
-                const live = c.pods.some((p) => p.slot === slot && p.status === 'Running');
-                const y = 22 + slot * ROW;
-                const from = HEIGHT / 2 + (slot - 2) * 16;
-                return <path key={slot} className={live ? 'live' : undefined} data-busy={load > TARGET_CPU} d={`M0 ${from} C55 ${from} 45 ${y} 100 ${y}`} />;
-              })}
-            </svg>
-            <ul className="pods" aria-label="Pods">
-              {Array.from({ length: MAX }, (_, slot) => {
-                const p = c.pods.find((x) => x.slot === slot);
-                if (!p) return <li key={`free-${slot}`} className="pod" data-s="Empty"><i /><span>Free</span></li>;
-                return (
-                  <li key={`pod-${p.id}`} className="pod" data-s={p.status}>
-                    <i />
-                    <span className="truncate font-mono text-[0.95rem]">{p.name}<span className="hidden text-[#a9c6c8] sm:inline"> v{p.version}</span></span>
-                    <span className="text-sm font-medium">{p.status}</span>
-                    <span className="cpu" aria-hidden="true"><b data-hot={load > TARGET_CPU} style={{ width: p.status === 'Running' ? `${load}%` : 0 }} /></span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-
-        <div className="min-h-[13rem] lg:border-l lg:border-[#2f585e] lg:pl-8">
-          <h3 className="font-bold">What just happened</h3>
-          <ol className="mt-3 space-y-2 text-[0.95rem] leading-snug" role="log" aria-live="polite">
-            {c.log.map((l, i) => (
-              <li key={l.id} className={i ? 'text-[#a9c6c8]' : 'font-semibold'}>{l.text}</li>
-            ))}
-          </ol>
-        </div>
-
-        <p className="text-sm text-[#a9c6c8] lg:col-span-3">
-          A simulation in your browser. The {MIN} to {MAX} pod range and the {TARGET_CPU}% CPU target come from{' '}
-          <a className="font-semibold text-white underline underline-offset-4" href="https://github.com/paulmaina/devops-playground/blob/main/k8s/hpa-backend.yaml" target="_blank" rel="noreferrer">
-            the autoscaler in my devops-playground repo
-          </a>.
+        <p className="flex flex-wrap gap-x-6 text-[0.9375rem] tabular-nums text-muted">
+          <span><b className="font-semibold text-text">{up}</b> of {Math.max(up, c.desired)} pods ready</span>
+          <span>CPU <b className="font-semibold text-text">{load}%</b></span>
         </p>
       </div>
+
+      <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="grid grid-cols-[4.2rem_2rem_minmax(0,1fr)] items-center sm:grid-cols-[6rem_minmax(3rem,9rem)_minmax(0,1fr)]">
+          <span className="grid h-14 place-items-center rounded-xl border border-line bg-bg text-[0.8125rem] font-medium sm:text-[0.9375rem]">Ingress</span>
+          <svg className="cables" viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+            {Array.from({ length: MAX }, (_, slot) => {
+              const live = c.pods.some((p) => p.slot === slot && p.status === 'Running');
+              const y = 21 + slot * ROW;
+              return <path key={slot} className={live ? 'live' : undefined} data-busy={load > TARGET_CPU} d={`M0 ${HEIGHT / 2} C55 ${HEIGHT / 2} 45 ${y} 100 ${y}`} />;
+            })}
+          </svg>
+          <ul className="pods" aria-label="Pods">
+            {Array.from({ length: MAX }, (_, slot) => {
+              const p = c.pods.find((x) => x.slot === slot);
+              if (!p) return <li key={`free-${slot}`} className="pod" data-s="Empty"><i /><span>Free</span></li>;
+              return (
+                <li key={`pod-${p.id}`} className="pod" data-s={p.status}>
+                  <i />
+                  <span className="truncate font-mono">{p.name}<span className="hidden text-muted sm:inline"> v{p.version}</span></span>
+                  <span className="text-muted">{p.status}</span>
+                  <span className="cpu" aria-hidden="true"><b data-hot={load > TARGET_CPU} style={{ width: p.status === 'Running' ? `${load}%` : 0 }} /></span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <ol className="h-[242px] space-y-2 overflow-hidden text-[0.9375rem] leading-snug [mask-image:linear-gradient(#000_65%,transparent)] lg:border-l lg:border-line lg:pl-8" role="log" aria-live="polite" aria-label="What just happened">
+          {c.log.map((l, i) => <li key={l.id} className={i ? 'text-muted' : 'font-medium'}>{l.text}</li>)}
+        </ol>
+      </div>
+      <p className="mt-6 text-sm text-muted">
+        A simulation in your browser. The {MIN} to {MAX} pod range and {TARGET_CPU}% CPU target come from{' '}
+        <a className="text-text underline underline-offset-4 hover:text-blue" href="https://github.com/paulmaina/devops-playground/blob/main/k8s/hpa-backend.yaml" target="_blank" rel="noreferrer">a real autoscaler in my repo</a>.
+      </p>
     </div>
   );
 };
