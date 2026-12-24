@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import desk from '../assets/paul-desk.webp';
+import deskLight from '../assets/paul-desk-light.webp';
 import { about, path, skills } from '../content';
 import { spotlight } from '../spotlight';
 import Heading from './Heading';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const deskAlt = 'Paul working at his desk, with code and dashboards on the screens';
 
 const session = [
   ['kubectl get pods', 'web  2/2  Running'],
@@ -50,7 +53,9 @@ const Desk = () => {
     <div className="relative -mx-5 sm:mx-0 lg:-ml-8 lg:-mr-12" onPointerMove={tilt} onPointerLeave={rest}>
       <div className="halo" />
       <div className="desk">
-        <img src={desk} width={1280} height={1024} loading="lazy" alt="Paul working at his desk, with code and dashboards on the screens" />
+        {/* Only the picture for the current theme is shown; the other is not downloaded until it is needed */}
+        <img src={desk} className="night" width={1280} height={1024} loading="lazy" alt={deskAlt} />
+        <img src={deskLight} className="day" width={1280} height={1024} loading="lazy" alt={deskAlt} />
         <div aria-hidden="true">
           <div className="glass left-6 top-[-24px] flex gap-4 px-4 py-2.5 text-[0.8125rem] font-medium sm:left-8 sm:top-1">
             {['Build', 'Test', 'Deploy'].map((s) => <span key={s} className="stage flex items-center gap-2"><i />{s}</span>)}
