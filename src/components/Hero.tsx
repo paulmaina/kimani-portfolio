@@ -25,7 +25,13 @@ const useTyped = (words: string[]) => {
 
 const time = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
 
-const places = ['left-[-2%] top-[22%]', 'right-[-1%] top-[14%]', 'left-[-6%] top-[62%]', 'right-[-5%] top-[56%]'];
+// The last part of each spreads the icons out a little on wide screens, where the photo has more room around it
+const places = [
+  'left-[-2%] top-[22%] min-[1360px]:left-[-15%]',
+  'right-[-1%] top-[14%] min-[1360px]:right-[-9%]',
+  'left-[-6%] top-[62%] min-[1360px]:left-[-20%]',
+  'right-[-5%] top-[56%] min-[1360px]:right-[-15%]',
+];
 
 const Hero = () => {
   const role = useTyped(hero.roles);
@@ -47,7 +53,7 @@ const Hero = () => {
   return (
     <section id="hero" className="relative overflow-hidden" onPointerMove={drift}>
       <Network />
-      <div className="page relative grid items-center gap-x-10 gap-y-12 pb-14 pt-28 lg:min-h-[min(48rem,88vh)] lg:grid-cols-[minmax(0,1fr)_25rem] lg:pt-24 2xl:grid-cols-[minmax(0,1fr)_clamp(21rem,calc((100vh-13.5rem)*.637),29rem)]">
+      <div className="page relative grid items-center gap-x-10 gap-y-12 pb-14 pt-28 lg:min-h-[min(48rem,88vh)] lg:grid-cols-[minmax(0,1fr)_25rem] lg:pt-24 min-[1360px]:grid-cols-[42rem_minmax(0,1fr)] min-[1360px]:gap-x-14">
         <div className="text-center lg:text-left">
           <p className="inline-flex items-center gap-2 text-[0.9375rem] text-muted">
             <HiLocationMarker className="h-4 w-4 text-violet" aria-hidden="true" /> Nairobi, Kenya, <time className="tabular-nums text-text">{now}</time>
@@ -59,15 +65,15 @@ const Hero = () => {
             <span className="sr-only">{hero.roles.join(', ')}</span>
             <span aria-hidden="true">{role}<span className="caret" /></span>
           </p>
-          <p className="mx-auto mt-6 max-w-xl text-lg font-medium lg:mx-0 lg:text-xl">{hero.tagline}</p>
-          <p className="mx-auto mt-4 max-w-xl text-muted lg:mx-0">{hero.text}</p>
+          <p className="mx-auto mt-6 max-w-xl text-lg font-medium lg:mx-0 lg:text-xl xl:max-w-2xl xl:text-2xl">{hero.tagline}</p>
+          <p className="mx-auto mt-4 max-w-xl text-muted lg:mx-0 xl:max-w-2xl xl:text-lg">{hero.text}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <a href="#contact" className="btn btn-main">Get In Touch</a>
             <a href="#portfolio" className="btn btn-line">View My Work</a>
           </div>
           <div className="mt-8 flex justify-center lg:justify-start"><Socials /></div>
         </div>
-        <div className="relative mx-auto w-[72%] max-w-[23rem] lg:w-full lg:max-w-none">
+        <div className="relative mx-auto w-[72%] max-w-[23rem] lg:w-full lg:max-w-none min-[1360px]:w-[min(70%,max(21rem,calc((100vh-13.5rem)*.637)))]">
           <div className="halo" />
           <img src={photo} width={573} height={900} alt="Paul Kimani" className="photo relative h-auto w-full" />
           {heroChips.map(({ icon: Icon, name, color }, i) => (
