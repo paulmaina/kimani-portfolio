@@ -2,7 +2,7 @@
 import type { IconType } from 'react-icons';
 import { FaAws, FaCloud, FaDocker, FaNetworkWired } from 'react-icons/fa';
 import { FaKey, FaMagnifyingGlassChart, FaHeadset, FaDatabase } from 'react-icons/fa6';
-import { TbAutomation, TbInfinity, TbFileText, TbMicrophone, TbMovie, TbChecks, TbReceipt, TbFileSpreadsheet, TbUserCheck, TbRoute } from 'react-icons/tb';
+import { TbAutomation, TbInfinity, TbFileText, TbMicrophone, TbMovie, TbChecks, TbReceipt, TbFileSpreadsheet, TbUserCheck, TbRoute, TbSeeding, TbSettingsAutomation, TbSunrise } from 'react-icons/tb';
 import {
   SiAnsible, SiArgo, SiDatadog, SiFastapi, SiGithubactions, SiGitlab, SiGooglecloud, SiGrafana, SiHelm, SiJenkins, SiKubernetes, SiLinux,
   SiNginx, SiOpentelemetry, SiOracle, SiPrometheus, SiPython, SiReact, SiTerraform, SiVercel,
@@ -45,11 +45,20 @@ export const tools: { name: string; icon: IconType }[] = [
 export const about = {
   intro: 'A passionate DevOps Engineer with 5+ years of experience designing and automating scalable, secure infrastructure using tools like Docker, Kubernetes, Terraform, and CI/CD pipelines to power high-impact digital solutions.',
   story: [
-    'I’m a DevOps Engineer passionate about automating infrastructure and building secure, scalable systems. My journey started with a curiosity for how systems work and how to make them better. From traditional monolithic architecture to cloud-native microservices deployments, I’ve always been drawn to solving complex problems through smart design and clean automation.',
-    'I focus on the intersection of functionality and reliability, using tools like Kubernetes, Docker, Terraform, and CI/CD pipelines to streamline delivery and improve system resilience. I approach work with clear communication, collaboration, and a commitment to continuous learning.',
-    'Outside of work, I stay sharp by exploring cloud tech, cybersecurity, and scripting through hands-on projects, videos and labs. Whether I’m automating on Linux, fine-tuning YAML, or learning something new before sunrise, I stay curious, focused, and driven to keep building better systems.',
+    { title: 'Where it started', icon: TbSeeding, text: 'I’m a DevOps Engineer passionate about automating infrastructure and building secure, scalable systems. My journey started with a curiosity for how systems work and how to make them better. From traditional monolithic architecture to cloud-native microservices deployments, I’ve always been drawn to solving complex problems through smart design and clean automation.' },
+    { title: 'How I work', icon: TbSettingsAutomation, text: 'I focus on the intersection of functionality and reliability, using tools like Kubernetes, Docker, Terraform, and CI/CD pipelines to streamline delivery and improve system resilience. I approach work with clear communication, collaboration, and a commitment to continuous learning.' },
+    { title: 'After hours', icon: TbSunrise, text: 'Outside of work, I stay sharp by exploring cloud tech, cybersecurity, and scripting through hands-on projects, videos and labs. Whether I’m automating on Linux, fine-tuning YAML, or learning something new before sunrise, I stay curious, focused, and driven to keep building better systems.' },
   ],
 };
+
+// The career path under My Story, drawn like a git history. Dates come from the resume.
+export const path: { year: string; title: string; place: string; note: string; branch?: boolean }[] = [
+  { year: '2015', title: 'Software Engineering', place: 'Kisii University', note: 'A degree in computer systems networking and software engineering principles.' },
+  { year: '2019', title: 'Network Engineer', place: 'Electroserve', note: 'BGP, OSPF and VLANs across 25+ endpoints, with 99.99% availability.' },
+  { year: '2022', title: 'System Upgrade Consultant', place: 'AARO Systems', note: 'Helped move a legacy monolith to cloud-native microservices, cutting deployment time by 40%.' },
+  { year: '2025', title: 'Technical Support Engineer', place: 'Clipboard Health', note: 'Datadog, SQL and live incidents, from detection to resolution.' },
+  { year: '2026', title: 'My own tools', place: 'Side projects', note: 'The AI Video Editor, and HakikiTax in progress.', branch: true },
+];
 
 export const skills: { category: string; icon: IconType; technologies: string[] }[] = [
   { category: 'Computer Networking and Security', icon: FaNetworkWired, technologies: ['OSI & TCP/IP Models', 'IP Addressing & Subnetting', 'Routing & Switching', 'DNS', 'Network Security', 'Cryptography'] },
