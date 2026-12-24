@@ -1,72 +1,71 @@
-import React from 'react';
-import { HiExternalLink } from 'react-icons/hi';
+import { useState } from 'react';
 import { FaGithub } from 'react-icons/fa';
-import { projects } from './Projects';
+import { HiChevronDown, HiExternalLink } from 'react-icons/hi';
+import { cases, projects } from '../content';
+import { spotlight } from '../spotlight';
+import Heading from './Heading';
+
+const places = ['All', ...new Set(cases.map((c) => c.at))];
+const placeHue = (p: string) => `hue${[1, 3, 2, 4, 5][places.indexOf(p)] ?? 1}`;
 
 const Portfolio = () => {
+  const [open, setOpen] = useState<number | null>(0);
+  const [place, setPlace] = useState('All');
+  const shown = place === 'All' ? cases : cases.filter((c) => c.at === place);
   return (
-    <section id="portfolio" className="py-20 bg-gradient-to-b from-slate-50 to-white dark:from-slate-800 dark:to-slate-900 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Featured Projects</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-6 rounded-full"></div>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto font-medium">
-            A showcase of projects that demonstrate my passion and ability to streamline deployments, automate workflows, and design resilient cloud-native solutions.
-          </p>
+    <section id="portfolio" className="section border-t border-line">
+      <div className="page">
+        <Heading title="Featured Projects" text="A showcase of projects that demonstrate my passion and ability to streamline deployments, automate workflows, and design resilient cloud-native solutions." />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" onPointerMove={spotlight}>
+          {projects.map((p, n) => {
+            const [A, B, C] = p.flow;
+            return (
+              <article key={p.title} className={`card flex flex-col p-6 hue${[1, 2, 3, 4, 5, 2][n]}`}>
+                <div className="mb-7 mt-1 flex items-center" aria-hidden="true">
+                  {[A, B, C].map((Icon, i) => [
+                    i > 0 && <span key={`l${i}`} className="flow-line" />,
+                    <span key={i} className={`grid h-12 w-12 place-items-center rounded-2xl border border-line bg-bg text-hue`}><Icon className="h-[22px] w-[22px]" /></span>,
+                  ])}
+                </div>
+                <h3 className="text-lg font-semibold leading-snug">{p.title}</h3>
+                {p.inProgress && <p className="mt-2 flex items-center gap-2 text-sm font-medium text-hue"><span className="h-1.5 w-1.5 rounded-full bg-hue" />In progress</p>}
+                <p className="mb-5 mt-2 text-[0.9375rem] text-muted">{p.description}</p>
+                <ul className="mt-auto flex flex-wrap gap-1.5">{p.tags.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
+                {(p.githubUrl || p.liveUrl) && (
+                  <div className="-mb-2 mt-4 flex gap-5 text-[0.9375rem] font-medium">
+                    {p.githubUrl && <a className="inline-flex min-h-[44px] items-center gap-2 hover:text-blue" href={p.githubUrl} target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" /> Code<span className="sr-only"> for {p.title}</span></a>}
+                    {p.liveUrl && <a className="inline-flex min-h-[44px] items-center gap-2 hover:text-blue" href={p.liveUrl} target="_blank" rel="noreferrer"><HiExternalLink aria-hidden="true" /> Live site</a>}
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <div key={index} className="group bg-white dark:bg-slate-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 border border-slate-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-blue-400 hover:-translate-y-2">
-              <div className="relative">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                  <div className="p-4 flex space-x-2">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-white/90 backdrop-blur-sm text-slate-900 p-2 rounded-full hover:bg-white hover:scale-110 transition-all duration-200 shadow-lg"
-                      >
-                        <HiExternalLink className="h-4 w-4" />
-                      </a>
-                    )}
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-white/90 backdrop-blur-sm text-slate-900 p-2 rounded-full hover:bg-white hover:scale-110 transition-all duration-200 shadow-lg"
-                      >
-                        <FaGithub className="h-4 w-4" />
-                      </a>
-                    )}
-                  </div>
+        <div className="mx-auto mt-24 max-w-3xl">
+          <h3 className="text-center text-2xl font-semibold sm:text-3xl">Problems I’ve solved</h3>
+          <p className="mt-3 text-center text-muted">Real cases from my work, with customer details left out.</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by where">
+            {places.map((p) => (
+              <button key={p} type="button" aria-pressed={place === p} onClick={() => { setPlace(p); setOpen(0); }} className={`min-h-[44px] rounded-full border px-4 text-[0.9375rem] font-medium transition-colors ${placeHue(p)} ${place === p ? 'border-hue bg-hue/10 text-text' : 'border-line text-muted hover:text-text'}`}>
+                {p} <span className="ml-1 tabular-nums text-hue">{p === 'All' ? cases.length : cases.filter((c) => c.at === p).length}</span>
+              </button>
+            ))}
+          </div>
+          <ul className="mt-8 border-t border-line">
+            {shown.map((c, i) => (
+              <li key={c.seen} className={`border-b border-line ${placeHue(c.at)}`}>
+                <button type="button" aria-expanded={open === i} aria-controls={`case-${i}`} onClick={() => setOpen(open === i ? null : i)} className="flex min-h-[60px] w-full items-center gap-4 py-3 text-left font-medium hover:text-blue">
+                  <span className="flex-1">{c.seen}<span className="block text-sm font-normal text-hue">{c.at}</span></span>
+                  <span className="hidden text-[0.9375rem] font-normal text-muted sm:inline">{c.area}</span>
+                  <HiChevronDown className={`h-5 w-5 shrink-0 text-muted transition-transform ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                <div id={`case-${i}`} className="fold" data-open={open === i}>
+                  <div><p className="pb-5 text-muted sm:pr-28">{c.code && <code className="mr-2 rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-sm text-text">{c.code}</code>}{c.cause}</p></div>
                 </div>
-              </div>
-              
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200">{project.title}</h3>
-                <p className="text-slate-600 dark:text-slate-300 mb-4 line-clamp-3 leading-relaxed">{project.description}</p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, tagIndex) => (
-                    <span
-                      key={tagIndex}
-                      className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 text-blue-700 dark:text-blue-300 text-xs px-3 py-1 rounded-full border border-blue-200 dark:border-blue-600 font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

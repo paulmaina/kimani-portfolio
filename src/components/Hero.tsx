@@ -1,121 +1,84 @@
-import { HiChevronDown } from 'react-icons/hi';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import myPhoto from '../assets/my-photo.png';
+import { useEffect, useState, type PointerEvent } from 'react';
+import { HiLocationMarker } from 'react-icons/hi';
+import photo from '../assets/paul.webp';
+import { hero, heroChips, tools } from '../content';
+import Network from './Network';
+import Socials from './Socials';
+
+const useTyped = (words: string[]) => {
+  const [n, setN] = useState(0);
+  const [len, setLen] = useState(words[0].length);
+  const [back, setBack] = useState(false);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const word = words[n];
+    const wait = !back && len === word.length ? 2600 : back ? 32 : 68;
+    const t = setTimeout(() => {
+      if (!back && len === word.length) setBack(true);
+      else if (back && len === 0) { setBack(false); setN((n + 1) % words.length); }
+      else setLen(len + (back ? -1 : 1));
+    }, wait);
+    return () => clearTimeout(t);
+  }, [words, n, len, back]);
+  return words[n].slice(0, len);
+};
+
+const time = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' }).format(new Date());
+
+const places = ['left-[-2%] top-[22%]', 'right-[-1%] top-[14%]', 'left-[-6%] top-[62%]', 'right-[-5%] top-[56%]'];
 
 const Hero = () => {
-  const scrollToAbout = () => {
-    const aboutSection = document.getElementById('about');
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  const role = useTyped(hero.roles);
+  const [now, setNow] = useState(time);
+  useEffect(() => { const t = setInterval(() => setNow(time()), 10000); return () => clearInterval(t); }, []);
+
+  const drift = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    e.currentTarget.style.setProperty('--px', String(e.clientX / innerWidth - 0.5));
+    e.currentTarget.style.setProperty('--py', String(e.clientY / innerHeight - 0.5));
   };
 
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background gradients */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"></div>
-      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-purple-50/30 to-transparent dark:via-purple-900/20"></div>
-
-      {/* Animated Background Blobs */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-r from-blue-400/10 to-purple-400/10 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-r from-purple-400/10 to-blue-400/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className="order-1 lg:order-1 text-center lg:text-left">
-              <h1 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
-                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 animate-gradient">Paul Kimani</span>
-              </h1>
-
-              <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-8 max-w-3xl lg:max-w-none font-medium leading-relaxed">
-                Automating secure, scalable cloud solutions through DevOps excellence.
-              </p>
-
-              <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-xl leading-relaxed">
-                I build modern, resilient infrastructure by automating deployments, integrating secure APIs, 
-                and implementing DevSecOps best practices. With experience across AWS, GCP, Oracle Cloud, Containerization, K8s, GitOps, 
-                and CI/CD pipelines, I design systems that are efficient, secure, and built to scale.
-
-
-                
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-12">
-                <button
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="group relative bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white px-8 py-4 rounded-full font-semibold hover:shadow-2xl hover:shadow-blue-500/25 transform hover:-translate-y-2 transition-all duration-300 overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-700 via-purple-700 to-blue-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <span className="relative z-10">
-                    Get In Touch
-                  </span>
-                </button>
-                <button
-                  onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="group relative border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 px-8 py-4 rounded-full font-semibold hover:border-blue-600 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-300 overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <span className="relative z-10">
-                    View My Work
-                  </span>
-                </button>
-              </div>
-
-              <div className="flex justify-center lg:justify-start space-x-6 mb-12">
-                <a
-                  href="https://github.com/paulmaina"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group p-3 rounded-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:-translate-y-1"
-                  aria-label="Visit GitHub profile"
-                >
-                  <FaGithub className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-                </a>
-                <a
-                  href="https://linkedin.com/in/paul-kimani-b1b996162gt5/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group p-3 rounded-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:-translate-y-1"
-                  aria-label="Visit LinkedIn profile"
-                >
-                  <FaLinkedin className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-                </a>
-                <a
-                  href="mailto:paulkim841@gmail.com"
-                  className="group p-3 rounded-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:-translate-y-1"
-                  aria-label="Send email"
-                >
-                  <FaEnvelope className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-                </a>
-              </div>
-
-              <button
-                onClick={scrollToAbout}
-                className="animate-bounce text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300 p-2 rounded-full hover:bg-white/50 dark:hover:bg-slate-800/50"
-                aria-label="Scroll to about section"
-              >
-                <HiChevronDown className="h-8 w-8 mx-auto" />
-              </button>
-            </div>
-
-            {/* Right Image */}
-            <div className="order-2 lg:order-2 flex justify-center lg:justify-end relative">
-              {/* Background Gradient Glow */}
-              <div className="absolute inset-0 bg-gradient-to-l from-transparent via-white/5 to-white/20 rounded-3xl blur-sm z-10 pointer-events-none"></div>
-              
-              {/* Profile Image */}
-              <img
-                src={myPhoto}
-                alt="Paul Kimani headshot"
-                className="relative rounded-3xl shadow-2xl transition-transform duration-500 scale-95 hover:scale-105 hover:shadow-3xl object-contain z-20 bg-transparent"
-                style={{ filter: 'contrast(1.05) saturate(1.1)', background: 'transparent' }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-100/30 via-purple-100/20 to-transparent rounded-3xl blur-xl scale-110 opacity-60 -z-10"></div>
-            </div>
+    <section id="hero" className="relative overflow-hidden" onPointerMove={drift}>
+      <Network />
+      <div className="page relative grid items-center gap-x-10 gap-y-12 pb-14 pt-28 lg:min-h-[min(48rem,88vh)] lg:grid-cols-[minmax(0,1fr)_25rem] lg:pt-24">
+        <div className="text-center lg:text-left">
+          <p className="inline-flex items-center gap-2 text-[0.9375rem] text-muted">
+            <HiLocationMarker className="h-4 w-4 text-violet" aria-hidden="true" /> Nairobi, Kenya, <time className="tabular-nums text-text">{now}</time>
+          </p>
+          <h1 className="mt-4 text-[clamp(2.6rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
+            Hi, I’m <span className="name whitespace-nowrap">Paul Kimani</span>
+          </h1>
+          <p className="mt-3 min-h-[1.6em] font-mono text-lg sm:text-2xl">
+            <span className="sr-only">{hero.roles.join(', ')}</span>
+            <span aria-hidden="true">{role}<span className="caret" /></span>
+          </p>
+          <p className="mx-auto mt-6 max-w-xl text-lg font-medium lg:mx-0 lg:text-xl">{hero.tagline}</p>
+          <p className="mx-auto mt-4 max-w-xl text-muted lg:mx-0">{hero.text}</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <a href="#contact" className="btn btn-main">Get In Touch</a>
+            <a href="#portfolio" className="btn btn-line">View My Work</a>
           </div>
+          <div className="mt-8 flex justify-center lg:justify-start"><Socials /></div>
         </div>
+        <div className="relative mx-auto w-[72%] max-w-[23rem] lg:w-full lg:max-w-none">
+          <div className="halo" />
+          <img src={photo} width={573} height={900} alt="Paul Kimani" className="photo relative h-auto w-full" />
+          {heroChips.map(({ icon: Icon, name, color }, i) => (
+            <span key={name} title={name} className={`chip ${places[i]}`} style={{ color, '--d': (i % 2 ? -1 : 1) * (22 + i * 9) } as React.CSSProperties}>
+              <Icon aria-label={name} role="img" />
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="strip relative border-y border-line py-5" aria-label="Tools I work with">
+        <ul>
+          {[...tools, ...tools].map(({ name, icon: Icon }, i) => (
+            <li key={i} aria-hidden={i >= tools.length} className="flex items-center gap-2.5 whitespace-nowrap px-6 text-[0.9375rem] text-muted transition-colors hover:text-text">
+              <Icon className={`h-5 w-5 text-hue hue${(i % tools.length) % 5 + 1}`} aria-hidden="true" /> {name}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,154 +1,94 @@
-import React from 'react';
-import { HiDownload, HiBriefcase, HiAcademicCap } from 'react-icons/hi';
-import { PiCertificateDuotone } from "react-icons/pi";
+import { useEffect, useRef, useState } from 'react';
+import { HiAcademicCap, HiBriefcase, HiChevronDown, HiDownload } from 'react-icons/hi';
+import { PiCertificateDuotone } from 'react-icons/pi';
+import { certifications, education, experience, resumeUrl, stats } from '../content';
+import { spotlight } from '../spotlight';
+import Heading from './Heading';
 
+const Count = ({ to }: { to: number }) => {
+  const [n, setN] = useState(to);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      const begin = performance.now();
+      const step = (t: number) => {
+        const k = Math.min(1, (t - begin) / 1100);
+        setN(Math.round(to * (1 - (1 - k) ** 3)));
+        if (k < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    seen.observe(el);
+    return () => { seen.disconnect(); cancelAnimationFrame(frame); };
+  }, [to]);
+  return <span ref={ref} className="tabular-nums">{n}+</span>;
+};
 
 const Resume = () => {
-  const experiences = [
-    {
-      title: 'Associate DevOps Engineer',
-      company: 'AARO Systems',
-      period: 'June 2023 - Present',
-      description: 'Refactor monolith into microservices, reducing deployment time by 40%. Manage Jenkins/GitHub Actions CI/CD, automate infrastructure with Terraform/Ansible, deploy Kubernetes via Helm/ArgoCD, secure/route APIs with Apigee/NGINX, and monitor systems using Prometheus/Grafana.'
-    },
-    {
-      title: 'Technical Support Consultant',
-      company: 'AARO Systems',
-      period: 'Feb 2022 - Present',
-      description: 'Supported Orange cloud infrastructure for 15+ workloads, improving availability by 15%. Integrated PingOne SSO on CloudFront for 5,000+ users, tested APIs, resolved SQL databases upgrade issues, and re-architected networks, reducing incidents 35%.'
-    },
-    {
-      title: 'Network Engineer/Ass. ICT Project Manager',
-      company: 'Electroserve Ltd',
-      period: 'Nov 2019 - Dec 2021',
-      description: 'Configured and troubleshot IP networks, CCTV, and access control with SMS alerts/mobile surveillance, boosting security responsiveness 60%. Implemented BGP, OSPF, VLANs across 25+ endpoints, ensuring 99.99% availability, and oversaw ICT projects delivering secure, scalable solutions.'
-    }
-  ];
-
-  const education = [
-    {
-      degree: 'Bachelor of Science in Software Engineering',
-      school: 'Kisii University',
-      period: 'Sep 2015 - Nov 2019',
-      description: 'Focused on Computer Systems Networking and Software Engineering Principles.'
-    }
-  ];
-
-  const certifications = [
-    'KCNA: Kubernetes and Cloud Native Associate',
-    'Oracle Cloud Infrastructure Foundations 2025',
-    'CCNA: Cisco Cetified Network Associate',
-    'API Development on Google Cloud\'s Apigee API Platform',
-    'API Security on Google Cloud\'s Apigee API Platform'
-  ];
-
-  const handleDownloadResume = () => {
-    // Download the actual PDF file from the public folder
-    const link = document.createElement('a');
-    link.href = '/paul-kimani-resume.pdf';
-    link.download = 'Paul_Kimani_Resume.pdf';
-    link.click();
-  };
-
+  const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="resume" className="py-20 bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-800 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Resume</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-6 rounded-full"></div>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-8 font-medium">
-            Grab my resume - it's like a cheat sheet for hiring me🤝
-          </p>
-          <button
-            onClick={handleDownloadResume}
-            className="group inline-flex items-center space-x-2 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white px-8 py-4 rounded-full font-semibold hover:shadow-2xl hover:shadow-blue-500/25 transform hover:-translate-y-2 transition-all duration-300 overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-700 via-purple-700 to-blue-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <span className="relative z-10 flex items-center space-x-2">
-            <HiDownload className="h-5 w-5" />
-            <span>Download Resume</span>
-            </span>
-          </button>
+    <section id="resume" className="section border-t border-line">
+      <div className="page">
+        <Heading title="Resume" text="Grab my resume - it’s like a cheat sheet for hiring me 🤝" />
+        <div className="-mt-6 mb-16 text-center">
+          <a href={resumeUrl} download="Paul_Kimani_Resume.pdf" className="btn btn-main"><HiDownload className="h-5 w-5" aria-hidden="true" /> Download Resume</a>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-12">
-          {/* Experience */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center space-x-3 mb-8">
-              <HiBriefcase className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Professional Experience</h3>
-            </div>
-            
-            <div className="space-y-8">
-              {experiences.map((exp, index) => (
-                <div key={index} className="relative pl-8 border-l-2 border-gradient-to-b from-blue-200 to-purple-200">
-                  <div className="absolute -left-2 top-0 w-4 h-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full shadow-lg"></div>
-                  <div>
-                    <h4 className="text-xl font-semibold text-slate-900 dark:text-white">{exp.title}</h4>
-                    <p className="text-blue-600 dark:text-blue-400 font-medium">{exp.company}</p>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm mb-2">{exp.period}</p>
-                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{exp.description}</p>
+        <div className="grid gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_21rem]">
+          <div>
+            <h3 className="flex items-center gap-3 text-2xl font-semibold"><HiBriefcase className="h-6 w-6 text-blue" aria-hidden="true" /> Professional Experience</h3>
+            <ol className="mt-8 border-l border-line">
+              {experience.map((job, i) => (
+                <li key={job.title} className="relative pb-10 pl-7 last:pb-0">
+                  <span className={`absolute -left-[6px] top-[9px] h-[11px] w-[11px] rounded-full ${i ? 'border-2 border-blue bg-bg' : 'grad'}`} />
+                  <h4 className="text-xl font-semibold leading-snug">{job.title}</h4>
+                  <p className="mt-1 flex flex-wrap gap-x-4"><span className={`font-medium text-hue hue${[3, 2, 5][i]}`}>{job.company}</span><span className="text-muted">{job.period}</span></p>
+                  <p className="mt-2 text-muted">{job.description}</p>
+                  <div id={`job-${i}`} className="fold" data-open={open === i}>
+                    <div>
+                      <ul className="space-y-2 pt-3">
+                        {job.points.map((t) => <li key={t} className="relative pl-5 text-muted before:absolute before:left-0 before:top-[.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-violet">{t}</li>)}
+                      </ul>
+                    </div>
                   </div>
-                </div>
+                  <button type="button" aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)} className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[0.9375rem] font-medium hover:text-blue">
+                    {open === i ? 'Show less' : 'Show more'}<span className="sr-only"> about {job.title}</span>
+                    <HiChevronDown className={`h-4 w-4 transition-transform ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
+                </li>
               ))}
-            </div>
-
-            <div className="flex items-center space-x-3 mb-8 mt-12">
-              <HiAcademicCap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Education</h3>
-            </div>
-            
-            <div className="space-y-8">
-              {education.map((edu, index) => (
-                <div key={index} className="relative pl-8 border-l-2 border-gradient-to-b from-blue-200 to-purple-200">
-                  <div className="absolute -left-2 top-0 w-4 h-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full shadow-lg"></div>
-                  <div>
-                    <h4 className="text-xl font-semibold text-slate-900 dark:text-white">{edu.degree}</h4>
-                    <p className="text-blue-600 dark:text-blue-400 font-medium">{edu.school}</p>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm mb-2">{edu.period}</p>
-                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{edu.description}</p>
-                  </div>
-                </div>
-              ))}
+            </ol>
+            <h3 className="mt-14 flex items-center gap-3 text-2xl font-semibold"><HiAcademicCap className="h-6 w-6 text-blue" aria-hidden="true" /> Education</h3>
+            <div className="relative mt-8 border-l border-line pl-7">
+              <span className="absolute -left-[6px] top-[9px] h-[11px] w-[11px] rounded-full border-2 border-blue bg-bg" />
+              <h4 className="text-xl font-semibold leading-snug">{education.degree}</h4>
+              <p className="mt-1 flex flex-wrap gap-x-4"><span className="font-medium text-blue">{education.school}</span><span className="text-muted">{education.period}</span></p>
+              <p className="mt-2 text-muted">{education.description}</p>
             </div>
           </div>
 
-          {/* Sidebar */}
-          <div>
-            <div className="bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-800 dark:to-slate-700 rounded-2xl p-6 border border-slate-200 dark:border-slate-600">
-              <div className="flex items-center space-x-3 mb-6">
-                <PiCertificateDuotone className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Certifications</h3>
-              </div>
-              
-              <div className="space-y-3">
-                {certifications.map((cert, index) => (
-                  <div key={index} className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full"></div>
-                    <span className="text-slate-700 dark:text-slate-300 font-medium">{cert}</span>
+          <aside className="space-y-5" onPointerMove={spotlight}>
+            <div className="card p-6">
+              <h3 className="flex items-center gap-3 text-xl font-semibold"><PiCertificateDuotone className="h-6 w-6 text-blue" aria-hidden="true" /> Certifications</h3>
+              <ul className="mt-4 divide-y divide-line">{certifications.map((c) => <li key={c} className="py-3 text-[0.9375rem] leading-snug last:pb-0">{c}</li>)}</ul>
+            </div>
+            <div className="card p-6">
+              <h3 className="text-xl font-semibold">Quick Stats</h3>
+              <dl className="mt-4 space-y-4">
+                {stats.map((s) => (
+                  <div key={s.label} className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted">{s.label}</dt>
+                    <dd className="grad-text text-3xl font-semibold"><Count to={s.value} /></dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </div>
-
-            <div className="bg-gradient-to-br from-blue-50 via-purple-50 to-blue-50 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800 rounded-2xl p-6 mt-6 border border-blue-200 dark:border-slate-600">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Quick Stats</h3>
-              <div className="space-y-4">
-                <div>
-                  <p className="text-slate-600 dark:text-slate-300 font-medium">Years of Experience</p>
-                  <p className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">4+</p>
-                </div>
-                <div>
-                  <p className="text-slate-600 dark:text-slate-300 font-medium">Projects Completed</p>
-                  <p className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">50+</p>
-                </div>
-                <div>
-                  <p className="text-slate-600 dark:text-slate-300 font-medium">Happy Clients</p>
-                  <p className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">20+</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>

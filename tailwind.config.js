@@ -1,9 +1,19 @@
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {},
+    extend: {
+      // Set once for light and once for dark in src/index.css
+      colors: { bg: v('bg'), panel: v('panel'), line: v('line'), text: v('text'), muted: v('muted'), blue: v('blue'), violet: v('violet'), hue: v('hue') },
+      fontFamily: {
+        sans: ['"Geist Variable"', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],
+      },
+      maxWidth: { page: '70rem' },
+    },
   },
   plugins: [],
 };
