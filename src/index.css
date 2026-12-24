@@ -37,6 +37,10 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  /* Large monitors: everything sized in rem grows together, so the page fills more and lines stay readable */
+  @media (min-width: 1536px) { html { font-size: 17px; } }
+  @media (min-width: 1800px) { html { font-size: 18px; } }
+  @media (min-width: 2300px) { html { font-size: 21px; } }
   body { @apply bg-bg font-sans text-text antialiased; line-height: 1.65; overflow-x: clip; }
   h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.022em; }
   p { text-wrap: pretty; }
@@ -45,7 +49,7 @@
 }
 
 @layer components {
-  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8 xl:px-12; }
   .section { @apply py-20 sm:py-28; }
   .grad { background-image: linear-gradient(100deg, rgb(var(--blue)), rgb(var(--violet))); }
   .grad-text { @apply grad bg-clip-text text-transparent; padding-bottom: .12em; }

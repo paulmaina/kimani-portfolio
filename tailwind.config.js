@@ -12,7 +12,7 @@ export default {
         sans: ['"Geist Variable"', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],
       },
-      maxWidth: { page: '70rem' },
+      maxWidth: { page: '88rem' },
     },
   },
   plugins: [],
