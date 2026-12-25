@@ -102,7 +102,7 @@ const Path = () => {
         <path d="M6 56H620C704 56 716 16 800 16H1000" />
       </svg>
       {path.map((p, i) => (
-        <li key={p.year} className={`hue${[1, 5, 2, 3, 4][i]} ${p.branch ? 'up' : ''}`} data-on={on === i} onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(i)} onClick={() => setOn(i)}>
+        <li key={p.title} className={`hue${[1, 5, 2, 3, 4][i]} ${p.branch ? 'up' : ''}`} data-on={on === i} onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(i)} onClick={() => setOn(i)}>
           <span className="dot" />
           <p className="font-mono text-sm text-hue">{p.year}{p.branch ? <span className="text-muted"> branch</span> : i === last && <span className="text-muted"> now</span>}</p>
           <h4 className="h-item mt-1">{p.title}</h4>
