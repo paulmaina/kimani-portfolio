@@ -1,4 +1,4 @@
-import { FaRegHeart } from 'react-icons/fa';
+import { FaHeart } from 'react-icons/fa';
 import { HiCode } from 'react-icons/hi';
 import { competencies, nav } from '../content';
 import Socials from './Socials';
@@ -22,7 +22,7 @@ const Footer = () => (
     </div>
     <div className="page mt-12">
       <p className="flex items-center justify-center gap-1.5 border-t border-line py-6 text-[0.9375rem] text-muted">
-        © {new Date().getFullYear()} Made with <FaRegHeart className="text-violet" aria-label="love" role="img" /> by Paul Kimani
+        © {new Date().getFullYear()} Made with <span className="heart" role="img" aria-label="love"><FaHeart /><FaHeart /><FaHeart /></span> by Paul Kimani
       </p>
     </div>
   </footer>
