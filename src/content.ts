@@ -64,7 +64,7 @@ export const path: { year: string; title: string; place: string; note: string; b
   { year: '2015', title: 'Software Engineering', place: 'Kisii University', note: 'A degree in computer systems networking and software engineering principles.' },
   { year: '2019', title: 'Network Engineer', place: 'Electroserve', note: 'BGP, OSPF and VLANs across 25+ endpoints, with 99.99% availability.' },
   { year: '2022', title: 'System Upgrade Consultant', place: 'AARO Systems', note: 'Helped move a legacy monolith to cloud-native microservices, cutting deployment time by 40%.' },
-  { year: '2025', title: 'Technical Support Engineer', place: 'Clipboard Health', note: 'Datadog, SQL and live incidents, from detection to resolution.' },
+  { year: '2026', title: 'Technical Support Engineer', place: 'Clipboard Health', note: 'Datadog, SQL and live incidents, from detection to resolution.' },
   { year: '2026', title: 'My own tools', place: 'Side projects', note: 'Built with AI: the AI Video Editor, and HakikiTax in progress.', branch: true },
 ];
 
@@ -162,7 +162,7 @@ export const experience = [
   {
     title: 'Technical Support Engineer',
     company: 'Clipboard Health',
-    period: 'Sep 2025 - Present',
+    period: 'Sep 2026 - Present',
     description: 'Investigate product, platform and data issues with Datadog, SQL and internal dashboards, and manage live incidents from detection to resolution.',
     points: [
       'Handle high-volume client requests through Zendesk and Amazon Connect calls, with consistently high satisfaction scores.',
@@ -175,7 +175,7 @@ export const experience = [
   {
     title: 'System Upgrade Consultant',
     company: 'AARO Systems',
-    period: 'Feb 2022 - June 2025',
+    period: 'Feb 2022 - July 2026',
     description: 'Worked with developers and senior DevOps Engineers to refactor a legacy monolith into cloud-native microservices, cutting deployment time by 40% and improving scalability.',
     points: [
       'Troubleshot web applications, APIs, CI/CD pipelines, and Kubernetes-based services, reducing recurring client incidents through root cause analysis and permanent fixes.',
